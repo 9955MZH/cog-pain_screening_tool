@@ -1,0 +1,1107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cognitive Decline & Pain Comorbidity Risk Assessment</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --sky-blue: #0ea5e9;
+            --emerald: #10b981;
+            --gradient-start: #0ea5e9;
+            --gradient-end: #10b981;
+            --bg-gradient: linear-gradient(135deg, #e0f2fe 0%, #d1fae5 100%);
+            --card-bg: rgba(255, 255, 255, 0.95);
+            --text-primary: #1e293b;
+            --text-secondary: #64748b;
+            --border-radius: 16px;
+            --shadow: 0 10px 40px rgba(14, 165, 233, 0.1);
+            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: var(--bg-gradient);
+            min-height: 100vh;
+            color: var(--text-primary);
+            line-height: 1.6;
+            padding-bottom: 40px;
+        }
+
+        /* Navbar */
+        .navbar {
+            background: rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(14, 165, 233, 0.1);
+            padding: 1rem 0;
+        }
+
+        .navbar-brand {
+            font-weight: 700;
+            background: linear-gradient(135deg, var(--gradient-start), var(--gradient-end));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            font-size: 1.5rem;
+        }
+
+        .language-switch {
+            background: linear-gradient(135deg, var(--gradient-start), var(--gradient-end));
+            color: white;
+            border: none;
+            padding: 8px 20px;
+            border-radius: 25px;
+            font-weight: 500;
+            transition: var(--transition);
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .language-switch:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(14, 165, 233, 0.3);
+            color: white;
+        }
+
+        /* Header */
+        .header-section {
+            text-align: center;
+            padding: 40px 20px 20px;
+        }
+
+        .header-section h1 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 10px;
+            background: linear-gradient(135deg, var(--gradient-start), var(--gradient-end));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .header-section p {
+            color: var(--text-secondary);
+            font-size: 1.1rem;
+        }
+
+        /* Main Container */
+        .main-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Card Styles */
+        .assessment-card {
+            background: var(--card-bg);
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow);
+            padding: 30px;
+            margin-bottom: 30px;
+            border-left: 4px solid var(--sky-blue);
+            transition: var(--transition);
+        }
+
+        .assessment-card:hover {
+            border-left-color: var(--emerald);
+            transform: translateY(-2px);
+            box-shadow: 0 20px 60px rgba(14, 165, 233, 0.15);
+        }
+
+        .card-title {
+            font-size: 1.3rem;
+            font-weight: 600;
+            margin-bottom: 25px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: var(--text-primary);
+        }
+
+        .card-title i {
+            background: linear-gradient(135deg, var(--gradient-start), var(--gradient-end));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            font-size: 1.4rem;
+        }
+
+        /* Form Styles */
+        .form-label {
+            font-weight: 500;
+            color: var(--text-primary);
+            margin-bottom: 8px;
+            font-size: 0.95rem;
+        }
+
+        .form-control, .form-select {
+            border: 2px solid #e2e8f0;
+            border-radius: 12px;
+            padding: 12px 16px;
+            font-size: 1rem;
+            transition: var(--transition);
+        }
+
+        .form-control:focus, .form-select:focus {
+            border-color: var(--sky-blue);
+            box-shadow: 0 0 0 3px rgba(14, 165, 233, 0.1);
+        }
+
+        .input-group-text {
+            background: linear-gradient(135deg, var(--gradient-start), var(--gradient-end));
+            color: white;
+            border: none;
+            border-radius: 0 12px 12px 0;
+        }
+
+        /* Range Slider */
+        .range-slider {
+            width: 100%;
+            margin: 15px 0;
+        }
+
+        .range-value {
+            display: inline-block;
+            background: linear-gradient(135deg, var(--gradient-start), var(--gradient-end));
+            color: white;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-weight: 600;
+            font-size: 0.9rem;
+            margin-left: 10px;
+        }
+
+        input[type="range"] {
+            -webkit-appearance: none;
+            width: 100%;
+            height: 8px;
+            border-radius: 5px;
+            background: #e2e8f0;
+            outline: none;
+        }
+
+        input[type="range"]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--gradient-start), var(--gradient-end));
+            cursor: pointer;
+            box-shadow: 0 4px 10px rgba(14, 165, 233, 0.3);
+            transition: var(--transition);
+        }
+
+        input[type="range"]::-webkit-slider-thumb:hover {
+            transform: scale(1.2);
+        }
+
+        /* Radio Button Styles */
+        .radio-group {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .radio-label {
+            display: flex;
+            align-items: center;
+            padding: 12px 20px;
+            background: #f8fafc;
+            border: 2px solid #e2e8f0;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: var(--transition);
+            flex: 1;
+            min-width: 120px;
+            justify-content: center;
+        }
+
+        .radio-label:hover {
+            border-color: var(--sky-blue);
+        }
+
+        .radio-label input[type="radio"] {
+            display: none;
+        }
+
+        .radio-label input[type="radio"]:checked + span {
+            color: var(--sky-blue);
+            font-weight: 600;
+        }
+
+        .radio-label:has(input[type="radio"]:checked) {
+            border-color: var(--sky-blue);
+            background: linear-gradient(135deg, rgba(14, 165, 233, 0.1), rgba(16, 185, 129, 0.1));
+        }
+
+        /* Calculate Button */
+        .btn-calculate {
+            background: linear-gradient(135deg, var(--gradient-start), var(--gradient-end));
+            color: white;
+            border: none;
+            padding: 16px 40px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            border-radius: 12px;
+            width: 100%;
+            margin-top: 20px;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .btn-calculate:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 30px rgba(14, 165, 233, 0.3);
+            color: white;
+        }
+
+        .btn-calculate:active {
+            transform: translateY(-1px);
+        }
+
+        /* Risk Result Card */
+        .risk-result {
+            display: none;
+            animation: fadeIn 0.5s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .risk-box {
+            padding: 30px;
+            border-radius: var(--border-radius);
+            margin-bottom: 25px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .risk-box::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+        }
+
+        .risk-low {
+            background: linear-gradient(135deg, #d1fae5 0%, #a7f3d0 100%);
+            border: 1px solid #34d399;
+        }
+
+        .risk-low::before { background: #10b981; }
+
+        .risk-medium-low {
+            background: linear-gradient(135deg, #fef3c7 0%, #fde68a 100%);
+            border: 1px solid #fbbf24;
+        }
+
+        .risk-medium-low::before { background: #f59e0b; }
+
+        .risk-medium-high {
+            background: linear-gradient(135deg, #ffedd5 0%, #fed7aa 100%);
+            border: 1px solid #fb923c;
+        }
+
+        .risk-medium-high::before { background: #f97316; }
+
+        .risk-high {
+            background: linear-gradient(135deg, #fee2e2 0%, #fecaca 100%);
+            border: 1px solid #f87171;
+        }
+
+        .risk-high::before { background: #ef4444; }
+
+        .risk-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .risk-percentage {
+            font-size: 3rem;
+            font-weight: 700;
+            margin: 20px 0;
+        }
+
+        .progress-container {
+            background: rgba(255, 255, 255, 0.5);
+            border-radius: 10px;
+            height: 20px;
+            overflow: hidden;
+            margin: 20px 0;
+        }
+
+        .progress-bar-custom {
+            height: 100%;
+            border-radius: 10px;
+            transition: width 1s ease;
+            background: linear-gradient(90deg, #10b981, #0ea5e9, #f59e0b, #ef4444);
+        }
+
+        /* Feature Table */
+        .feature-table {
+            width: 100%;
+            border-collapse: separate;
+            border-spacing: 0;
+            margin-top: 15px;
+        }
+
+        .feature-table th {
+            background: linear-gradient(135deg, rgba(14, 165, 233, 0.1), rgba(16, 185, 129, 0.1));
+            padding: 12px;
+            font-weight: 600;
+            text-align: left;
+            color: var(--text-primary);
+            border-bottom: 2px solid #e2e8f0;
+        }
+
+        .feature-table td {
+            padding: 12px;
+            border-bottom: 1px solid #f1f5f9;
+        }
+
+        .feature-table tr:hover td {
+            background: #f8fafc;
+        }
+
+        .contrib-risk {
+            background: #ffe5e5;
+            padding: 2px 8px;
+            border-radius: 4px;
+            font-size: 0.85rem;
+        }
+
+        .contrib-protect {
+            background: #e5ffe5;
+            padding: 2px 8px;
+            border-radius: 4px;
+            font-size: 0.85rem;
+        }
+
+        /* Advice List */
+        .advice-list {
+            list-style: none;
+            padding: 0;
+        }
+
+        .advice-list li {
+            padding: 12px 0;
+            padding-left: 30px;
+            position: relative;
+            border-bottom: 1px solid #f1f5f9;
+        }
+
+        .advice-list li:last-child {
+            border-bottom: none;
+        }
+
+        .advice-list li::before {
+            content: '\f00c';
+            font-family: 'Font Awesome 6 Free';
+            font-weight: 900;
+            position: absolute;
+            left: 0;
+            color: var(--emerald);
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 40px 20px;
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+            margin-top: 40px;
+            border-top: 1px solid rgba(14, 165, 233, 0.1);
+        }
+
+        footer p {
+            margin: 5px 0;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .header-section h1 {
+                font-size: 1.8rem;
+            }
+
+            .assessment-card {
+                padding: 20px;
+            }
+
+            .radio-group {
+                flex-direction: column;
+            }
+
+            .radio-label {
+                width: 100%;
+            }
+
+            .risk-percentage {
+                font-size: 2.5rem;
+            }
+
+            .feature-table {
+                font-size: 0.9rem;
+            }
+
+            .feature-table th,
+            .feature-table td {
+                padding: 8px;
+            }
+        }
+
+        /* Loading Animation */
+        .loading {
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            border: 3px solid rgba(255, 255, 255, 0.3);
+            border-radius: 50%;
+            border-top-color: white;
+            animation: spin 1s ease-in-out infinite;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        /* Hidden Elements */
+        .hidden {
+            display: none !important;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg sticky-top">
+        <div class="container">
+            <a class="navbar-brand" href="#">
+                <i class="fas fa-brain me-2"></i>CogPain Risk
+            </a>
+            <a href="zh.html" class="language-switch">
+                <i class="fas fa-globe"></i>
+                <span>中文</span>
+            </a>
+        </div>
+    </nav>
+
+    <!-- Header -->
+    <div class="header-section">
+        <h1>Cognitive Decline & Pain Comorbidity Risk Assessment</h1>
+        <p>Based on China Health and Retirement Longitudinal Study (CHARLS) Data</p>
+    </div>
+
+    <!-- Main Content -->
+    <div class="main-container">
+        <div class="row">
+            <!-- Left Input Panel -->
+            <div class="col-lg-4">
+                <div class="assessment-card">
+                    <h3 class="card-title">
+                        <i class="fas fa-user-circle"></i>
+                        Basic Information
+                    </h3>
+                    
+                    <form id="riskForm">
+                        <!-- Education Level -->
+                        <div class="mb-4">
+                            <label class="form-label">Education Level</label>
+                            <select class="form-select" id="education">
+                                <option value="0">Illiterate</option>
+                                <option value="1">Primary School</option>
+                                <option value="2" selected>Middle School</option>
+                                <option value="3">High School/Technical or Above</option>
+                            </select>
+                            <small class="text-muted">Higher education provides better cognitive reserve, lower risk</small>
+                        </div>
+
+                        <!-- Depression -->
+                        <div class="mb-4">
+                            <label class="form-label">Depressed Mood</label>
+                            <div class="radio-group">
+                                <label class="radio-label">
+                                    <input type="radio" name="depression" value="0" checked>
+                                    <span>No</span>
+                                </label>
+                                <label class="radio-label">
+                                    <input type="radio" name="depression" value="1">
+                                    <span>Yes</span>
+                                </label>
+                            </div>
+                            <small class="text-muted">Depression significantly increases comorbidity risk</small>
+                        </div>
+
+                        <!-- Gender -->
+                        <div class="mb-4">
+                            <label class="form-label">Gender</label>
+                            <div class="radio-group">
+                                <label class="radio-label">
+                                    <input type="radio" name="gender" value="0" checked>
+                                    <span>Male</span>
+                                </label>
+                                <label class="radio-label">
+                                    <input type="radio" name="gender" value="1">
+                                    <span>Female</span>
+                                </label>
+                            </div>
+                            <small class="text-muted">Females have relatively lower risk in this cohort</small>
+                        </div>
+
+                        <!-- Chronic Conditions -->
+                        <div class="mb-4">
+                            <label class="form-label">Chronic Conditions (0-4)</label>
+                            <div class="d-flex align-items-center">
+                                <input type="range" class="form-range" id="chronic" min="0" max="4" value="0" oninput="updateRangeValue(this, 'chronicValue')">
+                                <span class="range-value" id="chronicValue">0</span>
+                            </div>
+                            <small class="text-muted">Total of arthritis, diabetes, hypertension, dyslipidemia. Each additional condition increases risk.</small>
+                        </div>
+
+                        <!-- Residence -->
+                        <div class="mb-4">
+                            <label class="form-label">Residence</label>
+                            <div class="radio-group">
+                                <label class="radio-label">
+                                    <input type="radio" name="residence" value="0" checked>
+                                    <span>Urban</span>
+                                </label>
+                                <label class="radio-label">
+                                    <input type="radio" name="residence" value="1">
+                                    <span>Rural</span>
+                                </label>
+                            </div>
+                            <small class="text-muted">Rural residents have higher risk</small>
+                        </div>
+
+                        <!-- ADL -->
+                        <div class="mb-4">
+                            <label class="form-label">Activities of Daily Living</label>
+                            <div class="radio-group">
+                                <label class="radio-label">
+                                    <input type="radio" name="adl" value="0" checked>
+                                    <span>Independent</span>
+                                </label>
+                                <label class="radio-label">
+                                    <input type="radio" name="adl" value="1">
+                                    <span>Needs Help</span>
+                                </label>
+                            </div>
+                            <small class="text-muted">Activity limitation indicates functional decline, increases risk</small>
+                        </div>
+
+                        <!-- Social Participation -->
+                        <div class="mb-4">
+                            <label class="form-label">Social Participation</label>
+                            <div class="radio-group">
+                                <label class="radio-label">
+                                    <input type="radio" name="social" value="0" checked>
+                                    <span>Inactive</span>
+                                </label>
+                                <label class="radio-label">
+                                    <input type="radio" name="social" value="1">
+                                    <span>Active</span>
+                                </label>
+                            </div>
+                            <small class="text-muted">Social participation has protective effects</small>
+                        </div>
+
+                        <!-- Marital Status -->
+                        <div class="mb-4">
+                            <label class="form-label">Marital Status</label>
+                            <div class="radio-group">
+                                <label class="radio-label">
+                                    <input type="radio" name="marriage" value="0" checked>
+                                    <span>Married</span>
+                                </label>
+                                <label class="radio-label">
+                                    <input type="radio" name="marriage" value="1">
+                                    <span>Unmarried/Other</span>
+                                </label>
+                            </div>
+                            <small class="text-muted">Unmarried status has slightly lower risk in this cohort</small>
+                        </div>
+
+                        <!-- Sleep Duration -->
+                        <div class="mb-4">
+                            <label class="form-label">Sleep Duration (hours)</label>
+                            <div class="d-flex align-items-center">
+                                <input type="range" class="form-range" id="sleep" min="0" max="13" step="0.5" value="7" oninput="updateRangeValue(this, 'sleepValue')">
+                                <span class="range-value" id="sleepValue">7</span>
+                            </div>
+                            <small class="text-muted">Too short or too long sleep may affect health</small>
+                        </div>
+
+                        <button type="button" class="btn-calculate" onclick="calculateRisk()">
+                            <i class="fas fa-calculator"></i>
+                            Calculate Risk
+                        </button>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Right Result Panel -->
+            <div class="col-lg-8">
+                <!-- Risk Result -->
+                <div id="riskResult" class="risk-result">
+                    <!-- Dynamic Content -->
+                </div>
+
+                <!-- Detailed Advice -->
+                <div id="detailedAdvice" class="risk-result"></div>
+
+                <!-- Feature Contributions -->
+                <div id="featureContributions" class="risk-result"></div>
+
+                <!-- Clinical Advice -->
+                <div id="clinicalAdvice" class="risk-result"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <p><strong>This tool is for screening purposes only and does not replace professional medical diagnosis.</strong></p>
+        <p style="margin-top: 15px; font-size: 0.8rem;">
+            Consult a healthcare professional for medical concerns.
+        </p>
+        <p style="margin-top: 10px; color: var(--sky-blue);">
+            <i class="fas fa-heartbeat me-2"></i>© Jiangxi University of Chinese Medicine School of Clinical Medicine
+        </p>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // Update range value display
+        function updateRangeValue(slider, valueId) {
+            document.getElementById(valueId).textContent = slider.value;
+        }
+
+        // Calculate risk (linear predictor mapped to 0-100 score, custom sleep scoring)
+        function calculateRisk() {
+            // Get input values
+            const education = parseInt(document.getElementById('education').value);
+            const depression = parseInt(document.querySelector('input[name="depression"]:checked').value);
+            const gender = parseInt(document.querySelector('input[name="gender"]:checked').value);
+            const chronic = parseInt(document.getElementById('chronic').value);
+            const residence = parseInt(document.querySelector('input[name="residence"]:checked').value);
+            const adl = parseInt(document.querySelector('input[name="adl"]:checked').value);
+            const social = parseInt(document.querySelector('input[name="social"]:checked').value);
+            const marriage = parseInt(document.querySelector('input[name="marriage"]:checked').value);
+            const sleep = parseFloat(document.getElementById('sleep').value);
+
+            // Hardcoded coefficients (from Shiny app)
+            const intercept = -2.5113;
+            const coefValues = {
+                education_num: -0.89639230,
+                depression: 0.45838707,
+                gender_female: -0.34244651,
+                n_chronic: 0.24135452,
+                is_rural: 0.30134997,
+                adl_limit: 0.11363480,
+                social: -0.12555988,
+                unmarried: -0.12132105,
+                sleep_hours: -0.01615367
+            };
+
+            // Variable ranges
+            const rangeList = {
+                education_num: [0, 3],
+                depression: [0, 1],
+                gender_female: [0, 1],
+                n_chronic: [0, 4],
+                is_rural: [0, 1],
+                adl_limit: [0, 1],
+                social: [0, 1],
+                unmarried: [0, 1],
+                sleep_hours: [0, 13]
+            };
+
+            // Build input vector
+            const x = {
+                education_num: education,
+                depression: depression,
+                gender_female: gender,
+                n_chronic: chronic,
+                is_rural: residence,
+                adl_limit: adl,
+                social: social,
+                unmarried: marriage,
+                sleep_hours: sleep
+            };
+
+            // Calculate theoretical min LP (protective factors at max, risk factors at min)
+            let minLP = intercept;
+            for (const key in coefValues) {
+                if (coefValues[key] < 0) {
+                    minLP += coefValues[key] * rangeList[key][1];
+                } else {
+                    minLP += coefValues[key] * rangeList[key][0];
+                }
+            }
+
+            // Calculate theoretical max LP (risk factors at max, protective factors at min)
+            let maxLP = intercept;
+            for (const key in coefValues) {
+                if (coefValues[key] > 0) {
+                    maxLP += coefValues[key] * rangeList[key][1];
+                } else {
+                    maxLP += coefValues[key] * rangeList[key][0];
+                }
+            }
+
+            // Calculate linear predictor
+            let linearPred = intercept;
+            const featureContrib = {};
+            for (const key in coefValues) {
+                const contrib = coefValues[key] * x[key];
+                featureContrib[key] = contrib;
+                linearPred += contrib;
+            }
+
+            // Calculate original standardized score (0-100)
+            const lpRange = maxLP - minLP;
+            let originalScore = (linearPred - minLP) / lpRange * 100;
+            originalScore = Math.max(0, Math.min(100, originalScore));
+
+            // Custom sleep scoring (points)
+            function customSleepPoints(hours) {
+                if (hours < 5) return 3;
+                if (hours > 10) return 3;
+                if (hours >= 5 && hours <= 9) return -2;
+                return 0;
+            }
+
+            // Sleep adjustment: convert custom points to score adjustment (multiply by 2 is empirical)
+            const sleepAdjust = customSleepPoints(sleep) * 2;
+            let customScore = originalScore + sleepAdjust;
+            customScore = Math.max(0, Math.min(100, customScore));
+
+            // Calculate reference probability (sigmoid)
+            let prob = 1 / (1 + Math.exp(-linearPred));
+            prob = Math.max(0, Math.min(1, prob));
+
+            // Risk levels (based on score)
+            // ≤25 = Low, ≤50 = Medium-Low, ≤75 = Medium-High, >75 = High
+            let riskLevel, riskClass, color;
+            if (customScore <= 25) {
+                riskLevel = 'Low Risk';
+                riskClass = 'risk-low';
+                color = '#10b981';
+            } else if (customScore <= 50) {
+                riskLevel = 'Medium-Low Risk';
+                riskClass = 'risk-medium-low';
+                color = '#f59e0b';
+            } else if (customScore <= 75) {
+                riskLevel = 'Medium-High Risk';
+                riskClass = 'risk-medium-high';
+                color = '#f97316';
+            } else {
+                riskLevel = 'High Risk';
+                riskClass = 'risk-high';
+                color = '#ef4444';
+            }
+
+            // Feature name mapping
+            const featureNames = {
+                education_num: 'Education Level',
+                depression: 'Depressed Mood',
+                gender_female: 'Gender',
+                n_chronic: 'Chronic Conditions',
+                is_rural: 'Residence',
+                adl_limit: 'ADL Status',
+                social: 'Social Participation',
+                unmarried: 'Marital Status',
+                sleep_hours: 'Sleep Duration'
+            };
+
+            // Custom sleep description
+            function customSleepDesc(hours) {
+                if (hours < 5) return 'Sleep too short (<5h), increases risk.';
+                if (hours > 10) return 'Sleep too long (>10h), increases risk.';
+                if (hours >= 5 && hours <= 9) return 'Normal sleep (5-9h), has protective effect.';
+                return 'Sleep duration within normal range.';
+            }
+
+            // Display results
+            displayRiskResult(customScore, prob, riskLevel, riskClass, color);
+            displayDetailedAdvice(riskLevel);
+            displayFeatureContributions(featureContrib, featureNames, coefValues, {
+                education_num: ['Illiterate', 'Primary School', 'Middle School', 'High School/Technical+'][education],
+                depression: depression === 1 ? 'Yes' : 'No',
+                gender_female: gender === 1 ? 'Female' : 'Male',
+                n_chronic: chronic + ' conditions',
+                is_rural: residence === 1 ? 'Rural' : 'Urban',
+                adl_limit: adl === 1 ? 'Needs Help' : 'Independent',
+                social: social === 1 ? 'Active' : 'Inactive',
+                unmarried: marriage === 1 ? 'Unmarried/Other' : 'Married',
+                sleep_hours: sleep + ' hours'
+            }, sleep, customSleepDesc);
+            displayClinicalAdvice(riskLevel);
+
+            // Scroll to result area
+            document.getElementById('riskResult').scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+
+        function displayRiskResult(score, prob, level, className, color) {
+            const probPercent = (prob * 100).toFixed(1);
+            const progressWidth = Math.min(100, Math.max(5, score));
+
+            let advice = '';
+            if (level === 'Low Risk') {
+                advice = 'Maintain healthy lifestyle and annual health check-ups.';
+            } else if (level === 'Medium-Low Risk') {
+                advice = 'Enhanced health monitoring recommended. Consider screening every 6 months.';
+            } else if (level === 'Medium-High Risk') {
+                advice = 'Professional evaluation recommended. Consider intervention measures.';
+            } else {
+                advice = 'Immediate medical consultation advised for comprehensive evaluation.';
+            }
+
+            const html = `
+                <div class="assessment-card ${className} risk-box">
+                    <h3 class="risk-title">
+                        <i class="fas fa-exclamation-circle" style="color: ${color}"></i>
+                        Risk Assessment Result
+                    </h3>
+                    
+                    <div class="row align-items-center">
+                        <div class="col-md-6">
+                            <h4>Risk Level: <span style="color: ${color}; font-weight: 700;">${level}</span></h4>
+                            <div class="risk-percentage" style="color: ${color};">${score.toFixed(1)}</div>
+                            <p><small>Reference Probability: ${probPercent}%</small></p>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="progress-container">
+                                <div class="progress-bar-custom" style="width: ${progressWidth}%;"></div>
+                            </div>
+                            <p class="mt-3"><strong>Recommendation:</strong> ${advice}</p>
+                            <p class="mt-2"><small>Note: Risk score based on standardized model with bidirectional sleep scoring. Higher score indicates higher risk.</small></p>
+                        </div>
+                    </div>
+                </div>
+            `;
+
+            const resultDiv = document.getElementById('riskResult');
+            resultDiv.innerHTML = html;
+            resultDiv.style.display = 'block';
+        }
+
+        function displayDetailedAdvice(level) {
+            let adviceList = '';
+            
+            if (level === 'Low Risk') {
+                adviceList = `
+                    <li>Maintain regular sleep schedule (7-8 hours/night)</li>
+                    <li>At least 150 minutes moderate exercise weekly</li>
+                    <li>Balanced diet and weight control</li>
+                    <li>Annual comprehensive physical examination</li>
+                    <li>Stay socially active with hobbies</li>
+                `;
+            } else if (level === 'Medium-Low Risk') {
+                adviceList = `
+                    <li>Cognitive screening every 6 months</li>
+                    <li>Monitor pain levels, keep pain diary</li>
+                    <li>Attend health education lectures</li>
+                    <li>Strengthen chronic disease management</li>
+                    <li>Consider cognitive training programs</li>
+                `;
+            } else if (level === 'Medium-High Risk') {
+                adviceList = `
+                    <li>Quarterly professional medical evaluation</li>
+                    <li>Neurology consultation for cognitive assessment</li>
+                    <li>Pain management specialist consultation</li>
+                    <li>Consider combined pharmacological & non-pharmacological therapy</li>
+                    <li>Establish health records with regular follow-ups</li>
+                `;
+            } else {
+                adviceList = `
+                    <li>Immediate comprehensive medical evaluation</li>
+                    <li>Multidisciplinary team management (Neurology + Pain + Rehabilitation)</li>
+                    <li>Individualized treatment and management plan</li>
+                    <li>Establish family support system</li>
+                    <li>Close monitoring of symptom changes</li>
+                `;
+            }
+
+            const html = `
+                <div class="assessment-card">
+                    <h3 class="card-title">
+                        <i class="fas fa-clipboard-list"></i>
+                        Personalized Recommendations
+                    </h3>
+                    <ul class="advice-list">
+                        ${adviceList}
+                    </ul>
+                </div>
+            `;
+
+            const div = document.getElementById('detailedAdvice');
+            div.innerHTML = html;
+            div.style.display = 'block';
+        }
+
+        function displayFeatureContributions(contrib, names, coefs, values, sleep, customSleepDesc) {
+            // Sort by contribution absolute value
+            const sortedFeatures = Object.keys(contrib).sort((a, b) => 
+                Math.abs(contrib[b]) - Math.abs(contrib[a])
+            );
+            
+            let tableRows = '';
+            
+            sortedFeatures.forEach(feature => {
+                const name = names[feature];
+                const value = values[feature];
+                
+                // Generate interpretation
+                let interpretation = '';
+                if (feature === 'education_num') {
+                    interpretation = 'Higher education provides better cognitive reserve, lower risk';
+                } else if (feature === 'depression') {
+                    interpretation = 'Depression significantly increases comorbidity risk';
+                } else if (feature === 'gender_female') {
+                    interpretation = 'Females have relatively lower risk in this cohort';
+                } else if (feature === 'n_chronic') {
+                    interpretation = 'Each additional chronic condition increases risk';
+                } else if (feature === 'is_rural') {
+                    interpretation = 'Rural residents have higher risk';
+                } else if (feature === 'adl_limit') {
+                    interpretation = 'Activity limitation indicates functional decline, increases risk';
+                } else if (feature === 'social') {
+                    interpretation = 'Social participation has protective effects';
+                } else if (feature === 'unmarried') {
+                    interpretation = 'Unmarried status has slightly lower risk in this cohort';
+                } else if (feature === 'sleep_hours') {
+                    interpretation = customSleepDesc(sleep);
+                }
+
+                tableRows += `
+                    <tr>
+                        <td><strong>${name}</strong></td>
+                        <td>${value}</td>
+                        <td>${interpretation}</td>
+                    </tr>
+                `;
+            });
+
+            const html = `
+                <div class="assessment-card">
+                    <h3 class="card-title">
+                        <i class="fas fa-chart-bar"></i>
+                        Risk Factor Contribution Analysis
+                    </h3>
+                    <div class="table-responsive">
+                        <table class="feature-table">
+                            <thead>
+                                <tr>
+                                    <th>Risk Factor</th>
+                                    <th>Your Status</th>
+                                    <th>Interpretation</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                ${tableRows}
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            `;
+
+            const div = document.getElementById('featureContributions');
+            div.innerHTML = html;
+            div.style.display = 'block';
+        }
+
+        function displayClinicalAdvice(level) {
+            let content = '';
+            
+            if (level === 'Low Risk' || level === 'Medium-Low Risk') {
+                content = `
+                    <h5 class="mb-3"><strong>Health Maintenance:</strong></h5>
+                    <ul class="advice-list mb-4">
+                        <li>Annual comprehensive physical examination</li>
+                        <li>Regular monitoring of blood pressure, blood sugar, lipids</li>
+                        <li>Routine cognitive function screening</li>
+                        <li>Pain and functional status assessment</li>
+                    </ul>
+                    
+                    <h5 class="mb-3"><strong>Healthy Lifestyle:</strong></h5>
+                    <ul class="advice-list mb-4">
+                        <li>Mediterranean diet pattern</li>
+                        <li>Regular aerobic exercise</li>
+                        <li>Cognitive stimulation activities (reading, puzzles, etc.)</li>
+                        <li>Social and recreational activities</li>
+                    </ul>
+                    
+                    <h5 class="mb-3"><strong>Risk Monitoring:</strong></h5>
+                    <ul class="advice-list">
+                        <li>Self-monitor cognitive and pain changes</li>
+                        <li>Keep health diary</li>
+                        <li>Re-assess using this tool regularly</li>
+                        <li>Watch for new symptoms</li>
+                    </ul>
+                `;
+            } else {
+                content = `
+                    <h5 class="mb-3"><strong>Recommended Departments:</strong></h5>
+                    <ul class="advice-list mb-4">
+                        <li><strong>Neurology:</strong> Cognitive assessment, rule out neurological disorders</li>
+                        <li><strong>Pain Medicine:</strong> Pain cause evaluation and management plan</li>
+                        <li><strong>Geriatrics:</strong> Comprehensive geriatric assessment</li>
+                        <li><strong>Rehabilitation:</strong> Functional rehabilitation and physical therapy</li>
+                    </ul>
+                    
+                    <h5 class="mb-3"><strong>Recommended Examinations:</strong></h5>
+                    <ul class="advice-list mb-4">
+                        <li>Mini-Mental State Examination (MMSE)</li>
+                        <li>Montreal Cognitive Assessment (MoCA)</li>
+                        <li>Pain assessment and functional evaluation</li>
+                        <li>Laboratory tests (rule out other causes)</li>
+                        <li>Imaging studies (if indicated)</li>
+                    </ul>
+                    
+                    <h5 class="mb-3"><strong>Follow-up Plan:</strong></h5>
+                    <ul class="advice-list">
+                        <li>Monthly telephone follow-up</li>
+                        <li>Quarterly outpatient review</li>
+                        <li>Symptom diary documentation</li>
+                        <li>Regular intervention effectiveness assessment</li>
+                    </ul>
+                `;
+            }
+
+            const html = `
+                <div class="assessment-card">
+                    <h3 class="card-title">
+                        <i class="fas fa-stethoscope"></i>
+                        Clinical Recommendations
+                    </h3>
+                    ${content}
+                </div>
+            `;
+
+            const div = document.getElementById('clinicalAdvice');
+            div.innerHTML = html;
+            div.style.display = 'block';
+        }
+    </script>
+</body>
+</html>
