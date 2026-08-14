@@ -1,1107 +1,685 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Cognitive Decline & Pain Comorbidity Risk Assessment</title>
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-    <style>
-        :root {
-            --sky-blue: #0ea5e9;
-            --emerald: #10b981;
-            --gradient-start: #0ea5e9;
-            --gradient-end: #10b981;
-            --bg-gradient: linear-gradient(135deg, #e0f2fe 0%, #d1fae5 100%);
-            --card-bg: rgba(255, 255, 255, 0.95);
-            --text-primary: #1e293b;
-            --text-secondary: #64748b;
-            --border-radius: 16px;
-            --shadow: 0 10px 40px rgba(14, 165, 233, 0.1);
-            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-        }
-
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
-        body {
-            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-            background: var(--bg-gradient);
-            min-height: 100vh;
-            color: var(--text-primary);
-            line-height: 1.6;
-            padding-bottom: 40px;
-        }
-
-        /* Navbar */
-        .navbar {
-            background: rgba(255, 255, 255, 0.9);
-            backdrop-filter: blur(10px);
-            border-bottom: 1px solid rgba(14, 165, 233, 0.1);
-            padding: 1rem 0;
-        }
-
-        .navbar-brand {
-            font-weight: 700;
-            background: linear-gradient(135deg, var(--gradient-start), var(--gradient-end));
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            font-size: 1.5rem;
-        }
-
-        .language-switch {
-            background: linear-gradient(135deg, var(--gradient-start), var(--gradient-end));
-            color: white;
-            border: none;
-            padding: 8px 20px;
-            border-radius: 25px;
-            font-weight: 500;
-            transition: var(--transition);
-            text-decoration: none;
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-        }
-
-        .language-switch:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 8px 20px rgba(14, 165, 233, 0.3);
-            color: white;
-        }
-
-        /* Header */
-        .header-section {
-            text-align: center;
-            padding: 40px 20px 20px;
-        }
-
-        .header-section h1 {
-            font-size: 2.5rem;
-            font-weight: 700;
-            margin-bottom: 10px;
-            background: linear-gradient(135deg, var(--gradient-start), var(--gradient-end));
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-        }
-
-        .header-section p {
-            color: var(--text-secondary);
-            font-size: 1.1rem;
-        }
-
-        /* Main Container */
-        .main-container {
-            max-width: 1200px;
-            margin: 0 auto;
-            padding: 0 20px;
-        }
-
-        /* Card Styles */
-        .assessment-card {
-            background: var(--card-bg);
-            border-radius: var(--border-radius);
-            box-shadow: var(--shadow);
-            padding: 30px;
-            margin-bottom: 30px;
-            border-left: 4px solid var(--sky-blue);
-            transition: var(--transition);
-        }
-
-        .assessment-card:hover {
-            border-left-color: var(--emerald);
-            transform: translateY(-2px);
-            box-shadow: 0 20px 60px rgba(14, 165, 233, 0.15);
-        }
-
-        .card-title {
-            font-size: 1.3rem;
-            font-weight: 600;
-            margin-bottom: 25px;
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            color: var(--text-primary);
-        }
-
-        .card-title i {
-            background: linear-gradient(135deg, var(--gradient-start), var(--gradient-end));
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            font-size: 1.4rem;
-        }
-
-        /* Form Styles */
-        .form-label {
-            font-weight: 500;
-            color: var(--text-primary);
-            margin-bottom: 8px;
-            font-size: 0.95rem;
-        }
-
-        .form-control, .form-select {
-            border: 2px solid #e2e8f0;
-            border-radius: 12px;
-            padding: 12px 16px;
-            font-size: 1rem;
-            transition: var(--transition);
-        }
-
-        .form-control:focus, .form-select:focus {
-            border-color: var(--sky-blue);
-            box-shadow: 0 0 0 3px rgba(14, 165, 233, 0.1);
-        }
-
-        .input-group-text {
-            background: linear-gradient(135deg, var(--gradient-start), var(--gradient-end));
-            color: white;
-            border: none;
-            border-radius: 0 12px 12px 0;
-        }
-
-        /* Range Slider */
-        .range-slider {
-            width: 100%;
-            margin: 15px 0;
-        }
-
-        .range-value {
-            display: inline-block;
-            background: linear-gradient(135deg, var(--gradient-start), var(--gradient-end));
-            color: white;
-            padding: 4px 12px;
-            border-radius: 20px;
-            font-weight: 600;
-            font-size: 0.9rem;
-            margin-left: 10px;
-        }
-
-        input[type="range"] {
-            -webkit-appearance: none;
-            width: 100%;
-            height: 8px;
-            border-radius: 5px;
-            background: #e2e8f0;
-            outline: none;
-        }
-
-        input[type="range"]::-webkit-slider-thumb {
-            -webkit-appearance: none;
-            appearance: none;
-            width: 24px;
-            height: 24px;
-            border-radius: 50%;
-            background: linear-gradient(135deg, var(--gradient-start), var(--gradient-end));
-            cursor: pointer;
-            box-shadow: 0 4px 10px rgba(14, 165, 233, 0.3);
-            transition: var(--transition);
-        }
-
-        input[type="range"]::-webkit-slider-thumb:hover {
-            transform: scale(1.2);
-        }
-
-        /* Radio Button Styles */
-        .radio-group {
-            display: flex;
-            gap: 15px;
-            flex-wrap: wrap;
-        }
-
-        .radio-label {
-            display: flex;
-            align-items: center;
-            padding: 12px 20px;
-            background: #f8fafc;
-            border: 2px solid #e2e8f0;
-            border-radius: 12px;
-            cursor: pointer;
-            transition: var(--transition);
-            flex: 1;
-            min-width: 120px;
-            justify-content: center;
-        }
-
-        .radio-label:hover {
-            border-color: var(--sky-blue);
-        }
-
-        .radio-label input[type="radio"] {
-            display: none;
-        }
-
-        .radio-label input[type="radio"]:checked + span {
-            color: var(--sky-blue);
-            font-weight: 600;
-        }
-
-        .radio-label:has(input[type="radio"]:checked) {
-            border-color: var(--sky-blue);
-            background: linear-gradient(135deg, rgba(14, 165, 233, 0.1), rgba(16, 185, 129, 0.1));
-        }
-
-        /* Calculate Button */
-        .btn-calculate {
-            background: linear-gradient(135deg, var(--gradient-start), var(--gradient-end));
-            color: white;
-            border: none;
-            padding: 16px 40px;
-            font-size: 1.1rem;
-            font-weight: 600;
-            border-radius: 12px;
-            width: 100%;
-            margin-top: 20px;
-            transition: var(--transition);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 10px;
-        }
-
-        .btn-calculate:hover {
-            transform: translateY(-3px);
-            box-shadow: 0 15px 30px rgba(14, 165, 233, 0.3);
-            color: white;
-        }
-
-        .btn-calculate:active {
-            transform: translateY(-1px);
-        }
-
-        /* Risk Result Card */
-        .risk-result {
-            display: none;
-            animation: fadeIn 0.5s ease;
-        }
-
-        @keyframes fadeIn {
-            from { opacity: 0; transform: translateY(20px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
-
-        .risk-box {
-            padding: 30px;
-            border-radius: var(--border-radius);
-            margin-bottom: 25px;
-            position: relative;
-            overflow: hidden;
-        }
-
-        .risk-box::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: 0;
-            right: 0;
-            height: 4px;
-        }
-
-        .risk-low {
-            background: linear-gradient(135deg, #d1fae5 0%, #a7f3d0 100%);
-            border: 1px solid #34d399;
-        }
-
-        .risk-low::before { background: #10b981; }
-
-        .risk-medium-low {
-            background: linear-gradient(135deg, #fef3c7 0%, #fde68a 100%);
-            border: 1px solid #fbbf24;
-        }
-
-        .risk-medium-low::before { background: #f59e0b; }
-
-        .risk-medium-high {
-            background: linear-gradient(135deg, #ffedd5 0%, #fed7aa 100%);
-            border: 1px solid #fb923c;
-        }
-
-        .risk-medium-high::before { background: #f97316; }
-
-        .risk-high {
-            background: linear-gradient(135deg, #fee2e2 0%, #fecaca 100%);
-            border: 1px solid #f87171;
-        }
-
-        .risk-high::before { background: #ef4444; }
-
-        .risk-title {
-            font-size: 1.5rem;
-            font-weight: 700;
-            margin-bottom: 15px;
-            display: flex;
-            align-items: center;
-            gap: 10px;
-        }
-
-        .risk-percentage {
-            font-size: 3rem;
-            font-weight: 700;
-            margin: 20px 0;
-        }
-
-        .progress-container {
-            background: rgba(255, 255, 255, 0.5);
-            border-radius: 10px;
-            height: 20px;
-            overflow: hidden;
-            margin: 20px 0;
-        }
-
-        .progress-bar-custom {
-            height: 100%;
-            border-radius: 10px;
-            transition: width 1s ease;
-            background: linear-gradient(90deg, #10b981, #0ea5e9, #f59e0b, #ef4444);
-        }
-
-        /* Feature Table */
-        .feature-table {
-            width: 100%;
-            border-collapse: separate;
-            border-spacing: 0;
-            margin-top: 15px;
-        }
-
-        .feature-table th {
-            background: linear-gradient(135deg, rgba(14, 165, 233, 0.1), rgba(16, 185, 129, 0.1));
-            padding: 12px;
-            font-weight: 600;
-            text-align: left;
-            color: var(--text-primary);
-            border-bottom: 2px solid #e2e8f0;
-        }
-
-        .feature-table td {
-            padding: 12px;
-            border-bottom: 1px solid #f1f5f9;
-        }
-
-        .feature-table tr:hover td {
-            background: #f8fafc;
-        }
-
-        .contrib-risk {
-            background: #ffe5e5;
-            padding: 2px 8px;
-            border-radius: 4px;
-            font-size: 0.85rem;
-        }
-
-        .contrib-protect {
-            background: #e5ffe5;
-            padding: 2px 8px;
-            border-radius: 4px;
-            font-size: 0.85rem;
-        }
-
-        /* Advice List */
-        .advice-list {
-            list-style: none;
-            padding: 0;
-        }
-
-        .advice-list li {
-            padding: 12px 0;
-            padding-left: 30px;
-            position: relative;
-            border-bottom: 1px solid #f1f5f9;
-        }
-
-        .advice-list li:last-child {
-            border-bottom: none;
-        }
-
-        .advice-list li::before {
-            content: '\f00c';
-            font-family: 'Font Awesome 6 Free';
-            font-weight: 900;
-            position: absolute;
-            left: 0;
-            color: var(--emerald);
-        }
-
-        /* Footer */
-        footer {
-            text-align: center;
-            padding: 40px 20px;
-            color: var(--text-secondary);
-            font-size: 0.9rem;
-            margin-top: 40px;
-            border-top: 1px solid rgba(14, 165, 233, 0.1);
-        }
-
-        footer p {
-            margin: 5px 0;
-        }
-
-        /* Responsive Design */
-        @media (max-width: 768px) {
-            .header-section h1 {
-                font-size: 1.8rem;
-            }
-
-            .assessment-card {
-                padding: 20px;
-            }
-
-            .radio-group {
-                flex-direction: column;
-            }
-
-            .radio-label {
-                width: 100%;
-            }
-
-            .risk-percentage {
-                font-size: 2.5rem;
-            }
-
-            .feature-table {
-                font-size: 0.9rem;
-            }
-
-            .feature-table th,
-            .feature-table td {
-                padding: 8px;
-            }
-        }
-
-        /* Loading Animation */
-        .loading {
-            display: inline-block;
-            width: 20px;
-            height: 20px;
-            border: 3px solid rgba(255, 255, 255, 0.3);
-            border-radius: 50%;
-            border-top-color: white;
-            animation: spin 1s ease-in-out infinite;
-        }
-
-        @keyframes spin {
-            to { transform: rotate(360deg); }
-        }
-
-        /* Hidden Elements */
-        .hidden {
-            display: none !important;
-        }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CogPain Risk | Pain-Cognition Comorbidity Risk Calculator</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<style>
+:root {
+  --sky-blue: #0ea5e9;
+  --emerald: #10b981;
+  --gradient-start: #0ea5e9;
+  --gradient-end: #10b981;
+  --bg-gradient: linear-gradient(135deg, #e0f2fe 0%, #d1fae5 100%);
+  --card-bg: rgba(255, 255, 255, 0.95);
+  --text-primary: #1e293b;
+  --text-secondary: #64748b;
+  --radius: 16px;
+  --shadow: 0 10px 40px rgba(14, 165, 233, 0.12);
+}
+* { margin:0; padding:0; box-sizing:border-box; }
+body {
+  font-family:'Inter','Microsoft YaHei',-apple-system,BlinkMacSystemFont,sans-serif;
+  background: var(--bg-gradient);
+  min-height:100vh; color:var(--text-primary); line-height:1.6;
+  padding-bottom:40px;
+}
+/* 语言切换: 默认英文 */
+.lbl-zh { display:none; }
+.lbl-en { display:inline; }
+body.lang-zh .lbl-zh { display:inline; }
+body.lang-zh .lbl-en { display:none; }
+
+.navbar {
+  background:rgba(255,255,255,0.9); backdrop-filter:blur(10px);
+  border-bottom:1px solid rgba(14,165,233,0.1); padding:0.9rem 0;
+}
+.nav-inner { max-width:1200px; margin:0 auto; padding:0 24px; display:flex; align-items:center; justify-content:space-between; }
+.brand { font-size:1.4rem; font-weight:700; background:linear-gradient(135deg,var(--gradient-start),var(--gradient-end)); -webkit-background-clip:text; -webkit-text-fill-color:transparent; }
+.nav-actions { display:flex; gap:10px; align-items:center; }
+.lang-switch, .gh-btn {
+  background:linear-gradient(135deg,var(--gradient-start),var(--gradient-end)); color:#fff;
+  border:none; padding:7px 18px; border-radius:25px; font-weight:500; font-size:0.9rem;
+  cursor:pointer; transition:all 0.3s ease; display:inline-flex; align-items:center; gap:7px;
+}
+.gh-btn { background:linear-gradient(135deg,#334155,#64748b); }
+.lang-switch:hover, .gh-btn:hover { transform:translateY(-2px); box-shadow:0 8px 20px rgba(14,165,233,0.3); }
+.gh-btn:hover { box-shadow:0 8px 20px rgba(51,65,85,0.3); }
+
+.header-section { text-align:center; padding:32px 20px 12px; }
+.header-section h1 { font-size:2.1rem; font-weight:700; margin-bottom:10px; background:linear-gradient(135deg,var(--gradient-start),var(--gradient-end)); -webkit-background-clip:text; -webkit-text-fill-color:transparent; }
+.header-section p { color:var(--text-secondary); font-size:1rem; }
+
+.container { max-width:1200px; margin:0 auto; padding:0 24px; }
+.section-card {
+  background:var(--card-bg); border-radius:var(--radius); box-shadow:var(--shadow);
+  padding:24px 26px; margin-bottom:24px; border-left:4px solid var(--sky-blue);
+}
+.section-title { font-size:1.15rem; font-weight:600; margin-bottom:18px; display:flex; align-items:center; gap:10px; }
+.section-title i { color:var(--sky-blue); }
+.grid { display:grid; grid-template-columns:repeat(3,1fr); gap:14px; }
+.control label { font-weight:500; color:var(--text-primary); margin-bottom:5px; font-size:0.88rem; display:block; }
+.control input, .control select {
+  width:100%; border:2px solid #e2e8f0; border-radius:10px; padding:9px 12px;
+  font-size:0.95rem; background:#fff; transition:all 0.3s ease; color:var(--text-primary); font-family:inherit;
+}
+.control input:focus, .control select:focus { border-color:var(--sky-blue); outline:none; box-shadow:0 0 0 3px rgba(14,165,233,0.12); }
+
+.btn-calc {
+  background:linear-gradient(135deg,var(--gradient-start),var(--gradient-end)); color:#fff; border:none;
+  padding:15px 40px; font-size:1.1rem; font-weight:600; border-radius:12px; width:100%; margin-top:6px;
+  transition:all 0.3s ease; display:flex; align-items:center; justify-content:center; gap:10px; cursor:pointer; font-family:inherit;
+}
+.btn-calc:hover { transform:translateY(-3px); box-shadow:0 15px 30px rgba(14,165,233,0.3); }
+
+/* 模态框 */
+.modal-mask {
+  position:fixed; inset:0; background:rgba(15,23,42,0.5); backdrop-filter:blur(3px);
+  display:none; align-items:center; justify-content:center; z-index:1000; padding:20px;
+}
+.modal-mask.show { display:flex; }
+.modal-box {
+  background:#fff; border-radius:var(--radius); max-width:640px; width:100%;
+  max-height:90vh; overflow-y:auto; padding:26px 28px; box-shadow:0 20px 60px rgba(14,165,233,0.25);
+}
+.modal-title { font-size:1.2rem; font-weight:700; color:#1e293b; margin-bottom:14px; display:flex; align-items:center; gap:8px; }
+.risk-box { padding:20px 22px; border-radius:var(--radius); position:relative; overflow:hidden; }
+.risk-box::before { content:''; position:absolute; top:0; left:0; right:0; height:4px; }
+.risk-low { background:linear-gradient(135deg,#d1fae5,#a7f3d0); border:1px solid #34d399; }
+.risk-low::before { background:#10b981; }
+.risk-high { background:linear-gradient(135deg,#fee2e2,#fecaca); border:1px solid #f87171; }
+.risk-high::before { background:#ef4444; }
+.risk-title { font-size:1.2rem; font-weight:700; margin-bottom:6px; display:flex; align-items:center; gap:8px; }
+.risk-percentage { font-size:3rem; font-weight:700; margin:6px 0; }
+.progress-container { background:rgba(255,255,255,0.6); border-radius:10px; height:18px; overflow:hidden; margin:12px 0; }
+.progress-bar-custom { height:100%; border-radius:10px; transition:width 1s ease; background:linear-gradient(90deg,#10b981,#0ea5e9,#f59e0b,#ef4444); }
+.risk-desc { font-size:0.92rem; color:#334155; margin-top:10px; }
+.advice-box { margin-top:16px; padding:16px 18px; border-radius:12px; background:#f8fafc; border:1px solid #e2e8f0; }
+.advice-box h5 { font-weight:600; color:#1e293b; margin-bottom:8px; }
+.advice-list { list-style:none; padding:0; margin:0; }
+.advice-list li { padding:5px 0 5px 24px; position:relative; font-size:0.9rem; color:#334155; }
+.advice-list li::before { content:'\2714'; position:absolute; left:0; color:var(--emerald); font-weight:700; }
+.model-note { font-size:0.8rem; color:#64748b; margin-top:16px; padding-top:12px; border-top:1px dashed #cbd5e1; }
+.modal-actions { display:flex; gap:10px; margin-top:16px; flex-wrap:wrap; }
+.btn-pdf { background:linear-gradient(135deg,#f59e0b,#ef4444); color:#fff; border:none; padding:10px 20px; border-radius:10px; font-weight:600; font-size:0.9rem; cursor:pointer; display:inline-flex; align-items:center; gap:8px; transition:all 0.3s; font-family:inherit; }
+.btn-close { background:#e2e8f0; color:#334155; border:none; padding:10px 20px; border-radius:10px; font-weight:600; font-size:0.9rem; cursor:pointer; transition:all 0.3s; font-family:inherit; }
+.btn-close:hover { background:#cbd5e1; }
+.btn-pdf:hover { transform:translateY(-2px); box-shadow:0 8px 20px rgba(239,68,68,0.25); }
+.save-status { font-size:0.82rem; margin-top:10px; padding:8px 12px; border-radius:8px; display:none; }
+.save-status.ok { background:#d1fae5; color:#047857; }
+.save-status.err { background:#fee2e2; color:#b91c1c; }
+.save-status.warn { background:#fef3c7; color:#b45309; }
+
+/* GitHub 设置 */
+.gh-field { margin-bottom:14px; }
+.gh-field label { display:block; font-weight:600; color:#334155; margin-bottom:5px; font-size:0.88rem; }
+.gh-field input { width:100%; border:2px solid #e2e8f0; border-radius:10px; padding:9px 12px; font-size:0.9rem; font-family:inherit; }
+.gh-field input:focus { border-color:var(--sky-blue); outline:none; }
+.gh-hint { font-size:0.78rem; color:#64748b; margin-top:4px; line-height:1.5; }
+.gh-status { font-size:0.85rem; margin-top:10px; padding:8px 12px; border-radius:8px; display:none; }
+.gh-status.ok { background:#d1fae5; color:#047857; }
+.gh-status.err { background:#fee2e2; color:#b91c1c; }
+
+.footer { text-align:center; padding:25px 20px; color:var(--text-secondary); font-size:0.85rem; }
+.footer p { margin:4px 0; }
+
+/* 打印: 只打印结果 */
+@media print {
+  body * { visibility:hidden !important; }
+  #printArea, #printArea * { visibility:visible !important; }
+  #printArea { position:absolute; left:0; top:0; width:100%; background:#fff; }
+  .modal-mask { position:static !important; background:#fff !important; display:block !important; padding:0 !important; }
+  .modal-box { box-shadow:none !important; max-width:100% !important; border-radius:0 !important; }
+  .modal-actions, .save-status { display:none !important; }
+}
+
+@media (max-width: 768px) {
+  .grid { grid-template-columns:repeat(2,1fr); }
+  .header-section h1 { font-size:1.6rem; }
+  .risk-percentage { font-size:2.4rem; }
+}
+@media (max-width: 480px) {
+  .grid { grid-template-columns:1fr; }
+}
+</style>
 </head>
 <body>
-    <!-- Navbar -->
-    <nav class="navbar navbar-expand-lg sticky-top">
-        <div class="container">
-            <a class="navbar-brand" href="#">
-                <i class="fas fa-brain me-2"></i>CogPain Risk
-            </a>
-            <a href="zh.html" class="language-switch">
-                <i class="fas fa-globe"></i>
-                <span>中文</span>
-            </a>
-        </div>
-    </nav>
 
-    <!-- Header -->
-    <div class="header-section">
-        <h1>Cognitive Decline & Pain Comorbidity Risk Assessment</h1>
-        <p>Based on China Health and Retirement Longitudinal Study (CHARLS) Data</p>
+<!-- 导航栏 -->
+<nav class="navbar">
+  <div class="nav-inner">
+    <div class="brand"><i class="fa-solid fa-brain" style="margin-right:8px;"></i>CogPain Risk</div>
+    <div class="nav-actions">
+      <button class="gh-btn" onclick="openGhModal()"><i class="fa-solid fa-gear"></i><span class="lbl-zh">GitHub 存储设置</span><span class="lbl-en">GitHub Storage</span></button>
+      <button class="lang-switch" id="langBtn" onclick="toggleLang()">中文</button>
     </div>
+  </div>
+</nav>
 
-    <!-- Main Content -->
-    <div class="main-container">
-        <div class="row">
-            <!-- Left Input Panel -->
-            <div class="col-lg-4">
-                <div class="assessment-card">
-                    <h3 class="card-title">
-                        <i class="fas fa-user-circle"></i>
-                        Basic Information
-                    </h3>
-                    
-                    <form id="riskForm">
-                        <!-- Education Level -->
-                        <div class="mb-4">
-                            <label class="form-label">Education Level</label>
-                            <select class="form-select" id="education">
-                                <option value="0">Illiterate</option>
-                                <option value="1">Primary School</option>
-                                <option value="2" selected>Middle School</option>
-                                <option value="3">High School/Technical or Above</option>
-                            </select>
-                            <small class="text-muted">Higher education provides better cognitive reserve, lower risk</small>
-                        </div>
+<!-- 头部 -->
+<div class="header-section">
+  <h1><span class="lbl-zh">疼痛-认知共病风险计算器</span><span class="lbl-en">Pain-Cognition Comorbidity Risk Calculator</span></h1>
+  <p><span class="lbl-zh">基于中国健康与养老追踪调查（CHARLS）六队列预测模型</span><span class="lbl-en">Based on CHARLS six-cohort prediction model</span></p>
+</div>
 
-                        <!-- Depression -->
-                        <div class="mb-4">
-                            <label class="form-label">Depressed Mood</label>
-                            <div class="radio-group">
-                                <label class="radio-label">
-                                    <input type="radio" name="depression" value="0" checked>
-                                    <span>No</span>
-                                </label>
-                                <label class="radio-label">
-                                    <input type="radio" name="depression" value="1">
-                                    <span>Yes</span>
-                                </label>
-                            </div>
-                            <small class="text-muted">Depression significantly increases comorbidity risk</small>
-                        </div>
+<!-- 主容器 -->
+<div class="container">
 
-                        <!-- Gender -->
-                        <div class="mb-4">
-                            <label class="form-label">Gender</label>
-                            <div class="radio-group">
-                                <label class="radio-label">
-                                    <input type="radio" name="gender" value="0" checked>
-                                    <span>Male</span>
-                                </label>
-                                <label class="radio-label">
-                                    <input type="radio" name="gender" value="1">
-                                    <span>Female</span>
-                                </label>
-                            </div>
-                            <small class="text-muted">Females have relatively lower risk in this cohort</small>
-                        </div>
-
-                        <!-- Chronic Conditions -->
-                        <div class="mb-4">
-                            <label class="form-label">Chronic Conditions (0-4)</label>
-                            <div class="d-flex align-items-center">
-                                <input type="range" class="form-range" id="chronic" min="0" max="4" value="0" oninput="updateRangeValue(this, 'chronicValue')">
-                                <span class="range-value" id="chronicValue">0</span>
-                            </div>
-                            <small class="text-muted">Total of arthritis, diabetes, hypertension, dyslipidemia. Each additional condition increases risk.</small>
-                        </div>
-
-                        <!-- Residence -->
-                        <div class="mb-4">
-                            <label class="form-label">Residence</label>
-                            <div class="radio-group">
-                                <label class="radio-label">
-                                    <input type="radio" name="residence" value="0" checked>
-                                    <span>Urban</span>
-                                </label>
-                                <label class="radio-label">
-                                    <input type="radio" name="residence" value="1">
-                                    <span>Rural</span>
-                                </label>
-                            </div>
-                            <small class="text-muted">Rural residents have higher risk</small>
-                        </div>
-
-                        <!-- ADL -->
-                        <div class="mb-4">
-                            <label class="form-label">Activities of Daily Living</label>
-                            <div class="radio-group">
-                                <label class="radio-label">
-                                    <input type="radio" name="adl" value="0" checked>
-                                    <span>Independent</span>
-                                </label>
-                                <label class="radio-label">
-                                    <input type="radio" name="adl" value="1">
-                                    <span>Needs Help</span>
-                                </label>
-                            </div>
-                            <small class="text-muted">Activity limitation indicates functional decline, increases risk</small>
-                        </div>
-
-                        <!-- Social Participation -->
-                        <div class="mb-4">
-                            <label class="form-label">Social Participation</label>
-                            <div class="radio-group">
-                                <label class="radio-label">
-                                    <input type="radio" name="social" value="0" checked>
-                                    <span>Inactive</span>
-                                </label>
-                                <label class="radio-label">
-                                    <input type="radio" name="social" value="1">
-                                    <span>Active</span>
-                                </label>
-                            </div>
-                            <small class="text-muted">Social participation has protective effects</small>
-                        </div>
-
-                        <!-- Marital Status -->
-                        <div class="mb-4">
-                            <label class="form-label">Marital Status</label>
-                            <div class="radio-group">
-                                <label class="radio-label">
-                                    <input type="radio" name="marriage" value="0" checked>
-                                    <span>Married</span>
-                                </label>
-                                <label class="radio-label">
-                                    <input type="radio" name="marriage" value="1">
-                                    <span>Unmarried/Other</span>
-                                </label>
-                            </div>
-                            <small class="text-muted">Unmarried status has slightly lower risk in this cohort</small>
-                        </div>
-
-                        <!-- Sleep Duration -->
-                        <div class="mb-4">
-                            <label class="form-label">Sleep Duration (hours)</label>
-                            <div class="d-flex align-items-center">
-                                <input type="range" class="form-range" id="sleep" min="0" max="13" step="0.5" value="7" oninput="updateRangeValue(this, 'sleepValue')">
-                                <span class="range-value" id="sleepValue">7</span>
-                            </div>
-                            <small class="text-muted">Too short or too long sleep may affect health</small>
-                        </div>
-
-                        <button type="button" class="btn-calculate" onclick="calculateRisk()">
-                            <i class="fas fa-calculator"></i>
-                            Calculate Risk
-                        </button>
-                    </form>
-                </div>
-            </div>
-
-            <!-- Right Result Panel -->
-            <div class="col-lg-8">
-                <!-- Risk Result -->
-                <div id="riskResult" class="risk-result">
-                    <!-- Dynamic Content -->
-                </div>
-
-                <!-- Detailed Advice -->
-                <div id="detailedAdvice" class="risk-result"></div>
-
-                <!-- Feature Contributions -->
-                <div id="featureContributions" class="risk-result"></div>
-
-                <!-- Clinical Advice -->
-                <div id="clinicalAdvice" class="risk-result"></div>
-            </div>
-        </div>
+  <!-- 第1组: Demographics -->
+  <div class="section-card">
+    <h3 class="section-title"><i class="fa-solid fa-user"></i><span class="lbl-zh">社会人口学</span><span class="lbl-en">Demographics</span></h3>
+    <div class="grid">
+      <div class="control">
+        <label><span class="lbl-zh">年龄（岁）</span><span class="lbl-en">Age (years)</span></label>
+        <input type="number" id="age" value="65" min="45" max="101" step="1">
+      </div>
+      <div class="control">
+        <label><span class="lbl-zh">性别</span><span class="lbl-en">Sex</span></label>
+        <select id="sex" data-sel="sex"></select>
+      </div>
+      <div class="control">
+        <label><span class="lbl-zh">教育程度</span><span class="lbl-en">Education</span></label>
+        <select id="edu" data-sel="edu"></select>
+      </div>
+      <div class="control">
+        <label><span class="lbl-zh">户籍类型</span><span class="lbl-en">Hukou</span></label>
+        <select id="hukou" data-sel="hukou"></select>
+      </div>
+      <div class="control">
+        <label><span class="lbl-zh">家庭年收入（元）</span><span class="lbl-en">Household income (CNY)</span></label>
+        <input type="number" id="income" value="20000" min="0" max="2100000" step="1000">
+      </div>
+      <div class="control">
+        <label><span class="lbl-zh">已退休</span><span class="lbl-en">Retired</span></label>
+        <select id="retire" data-sel="retire"></select>
+      </div>
     </div>
+  </div>
 
-    <!-- Footer -->
-    <footer>
-        <p><strong>This tool is for screening purposes only and does not replace professional medical diagnosis.</strong></p>
-        <p style="margin-top: 15px; font-size: 0.8rem;">
-            Consult a healthcare professional for medical concerns.
-        </p>
-        <p style="margin-top: 10px; color: var(--sky-blue);">
-            <i class="fas fa-heartbeat me-2"></i>© Jiangxi University of Chinese Medicine School of Clinical Medicine
-        </p>
-    </footer>
+  <!-- 第2组: Lifestyle -->
+  <div class="section-card">
+    <h3 class="section-title"><i class="fa-solid fa-heart-pulse"></i><span class="lbl-zh">生活方式</span><span class="lbl-en">Lifestyle</span></h3>
+    <div class="grid">
+      <div class="control">
+        <label><span class="lbl-zh">曾吸烟</span><span class="lbl-en">Ever smoked</span></label>
+        <select id="smoke_ever" data-sel="smoke_ever"></select>
+      </div>
+      <div class="control">
+        <label><span class="lbl-zh">当前吸烟</span><span class="lbl-en">Current smoker</span></label>
+        <select id="smoke_cur" data-sel="smoke_cur"></select>
+      </div>
+      <div class="control">
+        <label><span class="lbl-zh">夜间睡眠时长（小时）</span><span class="lbl-en">Night sleep (hours)</span></label>
+        <input type="number" id="sleep_night" value="6" min="0" max="14" step="0.5">
+      </div>
+      <div class="control">
+        <label><span class="lbl-zh">有爱好/兴趣活动</span><span class="lbl-en">Hobby / leisure activity</span></label>
+        <select id="hobby" data-sel="hobby"></select>
+      </div>
+    </div>
+  </div>
 
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
-    <script>
-        // Update range value display
-        function updateRangeValue(slider, valueId) {
-            document.getElementById(valueId).textContent = slider.value;
-        }
+  <!-- 第3组: Physical Function & Health -->
+  <div class="section-card">
+    <h3 class="section-title"><i class="fa-solid fa-stethoscope"></i><span class="lbl-zh">身体功能与健康</span><span class="lbl-en">Physical Function &amp; Health</span></h3>
+    <div class="grid">
+      <div class="control">
+        <label><span class="lbl-zh">IADL 困难数（0-7）</span><span class="lbl-en">IADL difficulties (0-7)</span></label>
+        <input type="number" id="iadl" value="0" min="0" max="7" step="1">
+      </div>
+      <div class="control">
+        <label><span class="lbl-zh">残疾</span><span class="lbl-en">Disability</span></label>
+        <select id="disability" data-sel="disability"></select>
+      </div>
+      <div class="control">
+        <label><span class="lbl-zh">握力（kg）</span><span class="lbl-en">Grip strength (kg)</span></label>
+        <input type="number" id="grip" value="25" min="0" max="100" step="1">
+      </div>
+      <div class="control">
+        <label><span class="lbl-zh">高血压</span><span class="lbl-en">Hypertension</span></label>
+        <select id="htn" data-sel="htn"></select>
+      </div>
+      <div class="control">
+        <label><span class="lbl-zh">血脂异常</span><span class="lbl-en">Dyslipidemia</span></label>
+        <select id="dyslipid" data-sel="dyslipid"></select>
+      </div>
+      <div class="control">
+        <label><span class="lbl-zh">糖尿病</span><span class="lbl-en">Diabetes</span></label>
+        <select id="diabetes" data-sel="diabetes"></select>
+      </div>
+      <div class="control">
+        <label><span class="lbl-zh">体质指数 BMI</span><span class="lbl-en">Body mass index (BMI)</span></label>
+        <input type="number" id="bmi" value="24" min="12" max="58" step="0.1">
+      </div>
+      <div class="control">
+        <label><span class="lbl-zh">腰围（cm）</span><span class="lbl-en">Waist circumference (cm)</span></label>
+        <input type="number" id="waist" value="85" min="40" max="150" step="1">
+      </div>
+      <div class="control">
+        <label><span class="lbl-zh">慢性病数量</span><span class="lbl-en">Chronic disease count</span></label>
+        <input type="number" id="chronic_num" value="1" min="0" max="10" step="1">
+      </div>
+    </div>
+  </div>
 
-        // Calculate risk (linear predictor mapped to 0-100 score, custom sleep scoring)
-        function calculateRisk() {
-            // Get input values
-            const education = parseInt(document.getElementById('education').value);
-            const depression = parseInt(document.querySelector('input[name="depression"]:checked').value);
-            const gender = parseInt(document.querySelector('input[name="gender"]:checked').value);
-            const chronic = parseInt(document.getElementById('chronic').value);
-            const residence = parseInt(document.querySelector('input[name="residence"]:checked').value);
-            const adl = parseInt(document.querySelector('input[name="adl"]:checked').value);
-            const social = parseInt(document.querySelector('input[name="social"]:checked').value);
-            const marriage = parseInt(document.querySelector('input[name="marriage"]:checked').value);
-            const sleep = parseFloat(document.getElementById('sleep').value);
+  <!-- 第4组: Psychological & Self-rated -->
+  <div class="section-card">
+    <h3 class="section-title"><i class="fa-solid fa-face-smile"></i><span class="lbl-zh">心理与自评</span><span class="lbl-en">Psychological &amp; Self-rated</span></h3>
+    <div class="grid">
+      <div class="control">
+        <label><span class="lbl-zh">抑郁得分（CES-D-10, 0-30）</span><span class="lbl-en">Depression (CES-D-10, 0-30)</span></label>
+        <input type="number" id="dep" value="5" min="0" max="30" step="1">
+      </div>
+      <div class="control">
+        <label><span class="lbl-zh">孤独感得分</span><span class="lbl-en">Loneliness score</span></label>
+        <input type="number" id="lonely" value="0" min="0" max="10" step="1">
+      </div>
+      <div class="control">
+        <label><span class="lbl-zh">幸福感得分</span><span class="lbl-en">Happiness score</span></label>
+        <input type="number" id="happy" value="3" min="0" max="5" step="1">
+      </div>
+      <div class="control">
+        <label><span class="lbl-zh">自评健康</span><span class="lbl-en">Self-rated health</span></label>
+        <select id="srh" data-sel="srh"></select>
+      </div>
+      <div class="control">
+        <label><span class="lbl-zh">生活满意度</span><span class="lbl-en">Life satisfaction</span></label>
+        <select id="lifesat" data-sel="lifesat"></select>
+      </div>
+      <div class="control">
+        <label><span class="lbl-zh">自评记忆</span><span class="lbl-en">Self-rated memory</span></label>
+        <select id="mem_self" data-sel="mem_self"></select>
+      </div>
+    </div>
+  </div>
 
-            // Hardcoded coefficients (from Shiny app)
-            const intercept = -2.5113;
-            const coefValues = {
-                education_num: -0.89639230,
-                depression: 0.45838707,
-                gender_female: -0.34244651,
-                n_chronic: 0.24135452,
-                is_rural: 0.30134997,
-                adl_limit: 0.11363480,
-                social: -0.12555988,
-                unmarried: -0.12132105,
-                sleep_hours: -0.01615367
-            };
+  <button class="btn-calc" onclick="calculateRisk()">
+    <i class="fa-solid fa-calculator"></i><span class="lbl-zh">计算风险</span><span class="lbl-en">Calculate Risk</span>
+  </button>
+</div>
 
-            // Variable ranges
-            const rangeList = {
-                education_num: [0, 3],
-                depression: [0, 1],
-                gender_female: [0, 1],
-                n_chronic: [0, 4],
-                is_rural: [0, 1],
-                adl_limit: [0, 1],
-                social: [0, 1],
-                unmarried: [0, 1],
-                sleep_hours: [0, 13]
-            };
+<!-- 页脚 -->
+<div class="footer">
+  <p><strong><span class="lbl-zh">本工具仅供研究参考，不构成医疗建议。</span><span class="lbl-en">This tool is for research only and does not constitute medical advice.</span></strong></p>
+  <p><span class="lbl-zh">模型：CHARLS 弹性网络（29 特征），内部测试集 AUC 0.790 (0.744-0.836)；外部队列 Type 3 验证 AUC 0.625-0.683。</span><span class="lbl-en">Model: CHARLS elastic net (29 features), internal test AUC 0.790 (0.744-0.836); external Type 3 validation AUC 0.625-0.683.</span></p>
+</div>
 
-            // Build input vector
-            const x = {
-                education_num: education,
-                depression: depression,
-                gender_female: gender,
-                n_chronic: chronic,
-                is_rural: residence,
-                adl_limit: adl,
-                social: social,
-                unmarried: marriage,
-                sleep_hours: sleep
-            };
+<!-- ========== 结果模态框 ========== -->
+<div class="modal-mask" id="resultModal">
+  <div class="modal-box">
+    <div id="printArea">
+      <div class="modal-title">
+        <i class="fa-solid fa-chart-line" style="color:#0ea5e9;"></i>
+        <span class="lbl-zh">风险评估结果</span><span class="lbl-en">Risk Assessment Result</span>
+      </div>
+      <div id="riskBox" class="risk-box"></div>
+      <div id="adviceBox" class="advice-box"></div>
+      <div class="model-note" id="modelNote"></div>
+    </div>
+    <div class="modal-actions">
+      <button class="btn-pdf" onclick="exportPDF()"><i class="fa-solid fa-file-pdf"></i><span class="lbl-zh">导出 PDF</span><span class="lbl-en">Export PDF</span></button>
+      <button class="btn-close" onclick="closeModal('resultModal')"><span class="lbl-zh">关闭</span><span class="lbl-en">Close</span></button>
+    </div>
+    <div class="save-status" id="saveStatus"></div>
+  </div>
+</div>
 
-            // Calculate theoretical min LP (protective factors at max, risk factors at min)
-            let minLP = intercept;
-            for (const key in coefValues) {
-                if (coefValues[key] < 0) {
-                    minLP += coefValues[key] * rangeList[key][1];
-                } else {
-                    minLP += coefValues[key] * rangeList[key][0];
-                }
-            }
+<!-- ========== GitHub 设置模态框 ========== -->
+<div class="modal-mask" id="ghModal">
+  <div class="modal-box">
+    <div class="modal-title">
+      <i class="fa-brands fa-github" style="color:#0ea5e9;"></i>
+      <span class="lbl-zh">GitHub 自动存储设置</span><span class="lbl-en">GitHub Auto-storage Settings</span>
+    </div>
+    <div class="gh-field">
+      <label><span class="lbl-zh">仓库（owner/repo）</span><span class="lbl-en">Repository (owner/repo)</span></label>
+      <input type="text" id="ghRepo" placeholder="yourname/cogpain-risk">
+      <div class="gh-hint"><span class="lbl-zh">例如：zhangsan/cogpain-risk。每次评估结果将以 Issue 形式自动保存到该仓库。</span><span class="lbl-en">e.g. zhangsan/cogpain-risk. Each assessment will be saved to this repo as an Issue.</span></div>
+    </div>
+    <div class="gh-field">
+      <label><span class="lbl-zh">访问令牌（Personal Access Token）</span><span class="lbl-en">Personal Access Token</span></label>
+      <input type="password" id="ghToken" placeholder="github_pat_...">
+      <div class="gh-hint">
+        <span class="lbl-zh">在 GitHub → Settings → Developer settings → Fine-grained tokens 创建，仓库权限仅勾选 <b>Issues: Read and write</b>。令牌仅保存在本浏览器（localStorage），不会上传到服务器。</span>
+        <span class="lbl-en">Create at GitHub → Settings → Developer settings → Fine-grained tokens. Grant <b>Issues: Read and write</b> only. The token is stored only in your browser (localStorage), never uploaded.</span>
+      </div>
+    </div>
+    <div class="modal-actions">
+      <button class="btn-pdf" onclick="testGitHub()"><i class="fa-solid fa-plug"></i><span class="lbl-zh">测试连接</span><span class="lbl-en">Test Connection</span></button>
+      <button class="btn-close" onclick="saveGhConfig()"><i class="fa-solid fa-floppy-disk"></i><span class="lbl-zh">保存设置</span><span class="lbl-en">Save</span></button>
+      <button class="btn-close" onclick="closeModal('ghModal')"><span class="lbl-zh">关闭</span><span class="lbl-en">Close</span></button>
+    </div>
+    <div class="gh-status" id="ghStatus"></div>
+  </div>
+</div>
 
-            // Calculate theoretical max LP (risk factors at max, protective factors at min)
-            let maxLP = intercept;
-            for (const key in coefValues) {
-                if (coefValues[key] > 0) {
-                    maxLP += coefValues[key] * rangeList[key][1];
-                } else {
-                    maxLP += coefValues[key] * rangeList[key][0];
-                }
-            }
+<script>
+/* ============ 模型参数 (与 v2_final_model.rds 一致, 已交叉验证) ============ */
+const MODEL = {
+  "intercept": -0.70823,
+  "coefficients": {
+    "age": -0.14354, "sex": -0.09652,
+    "edu高中及以上": -1.63116, "edu未完成小学": 0.79223, "edu中学": -0.47796,
+    "hukou没有户口": -0.22372, "hukou缺失": -1.22969, "hukou统一户口": 0.01062,
+    "income": -0.17824, "retire": -0.13687,
+    "smoke_ever": -0.02443, "smoke_cur": 0.04856,
+    "sleep_night": -0.0266, "hobby": -0.1647,
+    "iadl": -0.03394, "disability": -0.04581, "grip": -0.08125,
+    "htn": -0.0875, "dyslipid": -0.06881, "diabetes": -0.03065,
+    "bmi": -0.03429, "waist": -0.05581, "chronic_num": 0.39664,
+    "dep": 0.21618, "lonely": 0.0299, "happy": -0.01379,
+    "srh": -0.21502, "lifesat": -0.02645, "mem_self": -0.11411
+  },
+  "num_vars": ["age","sex","income","work","retire","smoke_ever","smoke_cur","drink","sleep_night","sleep_quality","social_eng","hobby","adl","iadl","disability","grip","htn","dyslipid","diabetes","bmi","waist","chronic_num","dep","lonely","happy","srh","lifesat","mem_self"],
+  "means": {
+    "age": 58.8942468543, "sex": 0.4872354353, "income": 19225.7015820524,
+    "work": 0.66739399229, "retire": 0.1099716343, "smoke_ever": 0.39893810459,
+    "smoke_cur": 0.28983926104, "drink": 0.3360971707, "sleep_night": 6.3850170922,
+    "sleep_quality": 2.0296021529, "social_eng": 0.43646810677, "hobby": 0.22437995491,
+    "adl": 0.29994908721, "iadl": 0.40090188377, "disability": 0.1714306495,
+    "grip": 31.7153603834, "htn": 0.25223652629, "dyslipid": 0.095716052077,
+    "diabetes": 0.058622445269, "bmi": 23.4168995112, "waist": 84.3390226987,
+    "chronic_num": 1.3472979853, "dep": 8.1301185541, "lonely": 1.4730525856,
+    "happy": 2.9588333697, "srh": 2.9957815114, "lifesat": 3.0572405266, "mem_self": 1.9133027857
+  },
+  "stds": {
+    "age": 9.2921351788, "sex": 0.49985521754, "income": 38980.0766377062,
+    "work": 0.47116387557, "retire": 0.31286577534, "smoke_ever": 0.48969779952,
+    "smoke_cur": 0.45370412783, "drink": 0.47238976806, "sleep_night": 1.7936390192,
+    "sleep_quality": 1.1338598021, "social_eng": 0.4959653107, "hobby": 0.41718850604,
+    "adl": 0.89826595486, "iadl": 0.98269241226, "disability": 0.37689854571,
+    "grip": 9.6239502782, "htn": 0.43431207722, "dyslipid": 0.29421214326,
+    "diabetes": 0.23492523977, "bmi": 3.468468267, "waist": 11.2962246109,
+    "chronic_num": 1.3742152552, "dep": 5.9817284219, "lonely": 0.89908570501,
+    "happy": 1.0610784038, "srh": 0.90249691328, "lifesat": 0.6379949148, "mem_self": 0.81815738355
+  },
+  "threshold": 0.47823447716,
+  "auc_text": "0.790 (0.744-0.836)"
+};
 
-            // Calculate linear predictor
-            let linearPred = intercept;
-            const featureContrib = {};
-            for (const key in coefValues) {
-                const contrib = coefValues[key] * x[key];
-                featureContrib[key] = contrib;
-                linearPred += contrib;
-            }
+/* ============ select 选项 (值不变, 标签双语) ============ */
+const SEL = {
+  sex:       {zh:[["男","1"],["女","0"]], en:[["Male","1"],["Female","0"]]},
+  edu:       {zh:[["未完成小学","未完成小学"],["小学","小学"],["中学","中学"],["高中及以上","高中及以上"]],
+              en:[["Below primary","未完成小学"],["Primary","小学"],["Middle","中学"],["High school+","高中及以上"]]},
+  hukou:     {zh:[["农业户口","农业户口"],["非农业户口","非农业户口"],["统一户口","统一户口"],["没有户口","没有户口"]],
+              en:[["Agricultural","农业户口"],["Non-agricultural","非农业户口"],["Unified","统一户口"],["None","没有户口"]]},
+  retire:    {zh:[["否","0"],["是","1"]], en:[["No","0"],["Yes","1"]]},
+  smoke_ever:{zh:[["否","0"],["是","1"]], en:[["No","0"],["Yes","1"]]},
+  smoke_cur: {zh:[["否","0"],["是","1"]], en:[["No","0"],["Yes","1"]]},
+  hobby:     {zh:[["否","0"],["是","1"]], en:[["No","0"],["Yes","1"]]},
+  disability:{zh:[["否","0"],["是","1"]], en:[["No","0"],["Yes","1"]]},
+  htn:       {zh:[["否","0"],["是","1"]], en:[["No","0"],["Yes","1"]]},
+  dyslipid:  {zh:[["否","0"],["是","1"]], en:[["No","0"],["Yes","1"]]},
+  diabetes:  {zh:[["否","0"],["是","1"]], en:[["No","0"],["Yes","1"]]},
+  srh:       {zh:[["很差","1"],["较差","2"],["一般","3"],["较好","4"],["很好","5"]],
+              en:[["Very poor","1"],["Poor","2"],["Fair","3"],["Good","4"],["Excellent","5"]]},
+  lifesat:   {zh:[["一点也不满意","1"],["不太满意","2"],["比较满意","3"],["非常满意","4"],["极其满意","5"]],
+              en:[["Not at all","1"],["Not very","2"],["Fairly","3"],["Very","4"],["Extremely","5"]]},
+  mem_self:  {zh:[["不好","1"],["一般","2"],["好","3"],["很好","4"],["极好","5"]],
+              en:[["Poor","1"],["Fair","2"],["Good","3"],["Very good","4"],["Excellent","5"]]}
+};
 
-            // Calculate original standardized score (0-100)
-            const lpRange = maxLP - minLP;
-            let originalScore = (linearPred - minLP) / lpRange * 100;
-            originalScore = Math.max(0, Math.min(100, originalScore));
+/* 输入显示名 (GitHub issue 用) */
+const LABEL = {
+  age:"Age 年龄", sex:"Sex 性别", edu:"Education 教育", hukou:"Hukou 户籍",
+  income:"Income 收入", retire:"Retired 退休", smoke_ever:"Ever smoked 曾吸烟",
+  smoke_cur:"Current smoker 当前吸烟", sleep_night:"Night sleep 夜间睡眠", hobby:"Hobby 爱好",
+  iadl:"IADL", disability:"Disability 残疾", grip:"Grip 握力",
+  htn:"Hypertension 高血压", dyslipid:"Dyslipidemia 血脂异常", diabetes:"Diabetes 糖尿病",
+  bmi:"BMI", waist:"Waist 腰围", chronic_num:"Chronic count 慢病数",
+  dep:"Depression 抑郁", lonely:"Loneliness 孤独", happy:"Happiness 幸福",
+  srh:"Self-rated health 自评健康", lifesat:"Life satisfaction 生活满意度", mem_self:"Memory 自评记忆"
+};
 
-            // Custom sleep scoring (points)
-            function customSleepPoints(hours) {
-                if (hours < 5) return 3;
-                if (hours > 10) return 3;
-                if (hours >= 5 && hours <= 9) return -2;
-                return 0;
-            }
+/* ============ 状态 ============ */
+let curLang = 'en';
+let lastResult = null;   // {prob, high, inputs}
 
-            // Sleep adjustment: convert custom points to score adjustment (multiply by 2 is empirical)
-            const sleepAdjust = customSleepPoints(sleep) * 2;
-            let customScore = originalScore + sleepAdjust;
-            customScore = Math.max(0, Math.min(100, customScore));
+/* ============ 语言 ============ */
+function setLang(lang) {
+  curLang = lang;
+  document.body.classList.remove('lang-zh','lang-en');
+  document.body.classList.add('lang-' + lang);
+  document.getElementById('langBtn').textContent = (lang === 'en') ? '中文' : 'EN / English';
+  // 更新 select 选项 (保留选中值)
+  for (const id in SEL) {
+    const sel = document.getElementById(id);
+    if (!sel) continue;
+    const cur = sel.value;
+    const opts = SEL[id][lang];
+    sel.innerHTML = opts.map(o => `<option value="${o[1]}">${o[0]}</option>`).join('');
+    if ([...sel.options].some(o => o.value === cur)) sel.value = cur;
+  }
+}
+function toggleLang() { setLang(curLang === 'en' ? 'zh' : 'en'); }
 
-            // Calculate reference probability (sigmoid)
-            let prob = 1 / (1 + Math.exp(-linearPred));
-            prob = Math.max(0, Math.min(1, prob));
+/* ============ 计算风险 ============ */
+function collectInputs() {
+  const ids = ["age","sex","edu","hukou","income","retire","smoke_ever","smoke_cur",
+    "sleep_night","hobby","iadl","disability","grip","htn","dyslipid","diabetes",
+    "bmi","waist","chronic_num","dep","lonely","happy","srh","lifesat","mem_self"];
+  const v = {};
+  for (const id of ids) {
+    const el = document.getElementById(id);
+    v[id] = (el.tagName === 'SELECT') ? el.value : Number(el.value);
+  }
+  return v;
+}
 
-            // Risk levels (based on score)
-            // ≤25 = Low, ≤50 = Medium-Low, ≤75 = Medium-High, >75 = High
-            let riskLevel, riskClass, color;
-            if (customScore <= 25) {
-                riskLevel = 'Low Risk';
-                riskClass = 'risk-low';
-                color = '#10b981';
-            } else if (customScore <= 50) {
-                riskLevel = 'Medium-Low Risk';
-                riskClass = 'risk-medium-low';
-                color = '#f59e0b';
-            } else if (customScore <= 75) {
-                riskLevel = 'Medium-High Risk';
-                riskClass = 'risk-medium-high';
-                color = '#f97316';
-            } else {
-                riskLevel = 'High Risk';
-                riskClass = 'risk-high';
-                color = '#ef4444';
-            }
+function calcRisk(v) {
+  let lp = MODEL.intercept;
+  for (const [f, coef] of Object.entries(MODEL.coefficients)) {
+    let val = 0;
+    if (MODEL.num_vars.includes(f)) {
+      val = (Number(v[f]) - MODEL.means[f]) / MODEL.stds[f];
+    } else if (f.startsWith('edu')) {
+      val = (v['edu'] === f.slice(3)) ? 1 : 0;   // 参考组: 小学
+    } else if (f.startsWith('hukou')) {
+      val = (v['hukou'] === f.slice(5)) ? 1 : 0; // 参考组: 农业/非农业户口(系数=0)
+    }
+    lp += coef * val;
+  }
+  const p = 1 / (1 + Math.exp(-lp));
+  return { prob: p, high: p >= MODEL.threshold };
+}
 
-            // Feature name mapping
-            const featureNames = {
-                education_num: 'Education Level',
-                depression: 'Depressed Mood',
-                gender_female: 'Gender',
-                n_chronic: 'Chronic Conditions',
-                is_rural: 'Residence',
-                adl_limit: 'ADL Status',
-                social: 'Social Participation',
-                unmarried: 'Marital Status',
-                sleep_hours: 'Sleep Duration'
-            };
+/* ============ 公共卫生建议 ============ */
+const ADVICE = {
+  zh: {
+    high: ["建议尽快到正规医疗机构就诊，由神经内科、疼痛科或老年医学科进行综合评估。",
+      "定期监测认知功能（如 MMSE/MoCA 量表）与疼痛状况，建立个人健康档案。",
+      "规范管理慢性病（高血压、糖尿病、血脂异常等），遵医嘱用药，不自行停药。",
+      "加强社会参与和认知训练（阅读、棋牌、社交活动），保持大脑活跃。",
+      "关注睡眠与情绪变化，必要时寻求心理支持或专业咨询。"],
+    low: ["保持健康生活方式：均衡饮食、适量运动（每周至少 150 分钟中等强度）。",
+      "保证充足睡眠（每晚 7-8 小时），避免长期熬夜或过度卧床。",
+      "坚持用脑与社交活动（阅读、学习新技能、参与社区活动）。",
+      "每年进行一次健康体检，包括血压、血糖、血脂与认知功能筛查。",
+      "如有慢性疼痛及时就医处理，避免长期忍痛影响身心健康。"]
+  },
+  en: {
+    high: ["Seek medical evaluation promptly at a neurology, pain medicine, or geriatrics department.",
+      "Monitor cognitive function (e.g., MMSE/MoCA) and pain status regularly; keep a health record.",
+      "Manage chronic conditions (hypertension, diabetes, dyslipidemia) and adhere to prescribed treatment.",
+      "Maintain social participation and cognitive training (reading, games, social activities).",
+      "Watch sleep and mood; seek psychological support or professional consultation when needed."],
+    low: ["Maintain a healthy lifestyle: balanced diet and at least 150 minutes of moderate exercise weekly.",
+      "Ensure adequate sleep (7-8 hours per night); avoid chronic sleep deprivation.",
+      "Stay cognitively and socially active (reading, learning new skills, community activities).",
+      "Undergo annual health check-ups including blood pressure, glucose, lipids, and cognition.",
+      "Seek timely care for chronic pain instead of enduring it long-term."]
+  }
+};
 
-            // Custom sleep description
-            function customSleepDesc(hours) {
-                if (hours < 5) return 'Sleep too short (<5h), increases risk.';
-                if (hours > 10) return 'Sleep too long (>10h), increases risk.';
-                if (hours >= 5 && hours <= 9) return 'Normal sleep (5-9h), has protective effect.';
-                return 'Sleep duration within normal range.';
-            }
+function calculateRisk() {
+  const v = collectInputs();
+  const r = calcRisk(v);
+  lastResult = { prob: r.prob, high: r.high, inputs: v };
 
-            // Display results
-            displayRiskResult(customScore, prob, riskLevel, riskClass, color);
-            displayDetailedAdvice(riskLevel);
-            displayFeatureContributions(featureContrib, featureNames, coefValues, {
-                education_num: ['Illiterate', 'Primary School', 'Middle School', 'High School/Technical+'][education],
-                depression: depression === 1 ? 'Yes' : 'No',
-                gender_female: gender === 1 ? 'Female' : 'Male',
-                n_chronic: chronic + ' conditions',
-                is_rural: residence === 1 ? 'Rural' : 'Urban',
-                adl_limit: adl === 1 ? 'Needs Help' : 'Independent',
-                social: social === 1 ? 'Active' : 'Inactive',
-                unmarried: marriage === 1 ? 'Unmarried/Other' : 'Married',
-                sleep_hours: sleep + ' hours'
-            }, sleep, customSleepDesc);
-            displayClinicalAdvice(riskLevel);
+  const pct = (r.prob * 100).toFixed(1) + '%';
+  const fill = Math.min(100, Math.round(r.prob / 0.20 * 100));
+  const cls = r.high ? 'risk-high' : 'risk-low';
+  const col = r.high ? '#ef4444' : '#10b981';
 
-            // Scroll to result area
-            document.getElementById('riskResult').scrollIntoView({ behavior: 'smooth', block: 'start' });
-        }
+  const descZh = r.high
+    ? '预测风险高于阈值 0.4782，接近模型高风险组水平。该组 9 年共病发生率为 16.5%，建议关注疼痛与认知状况，必要时转诊评估。'
+    : '预测风险低于阈值 0.4782，处于模型低风险组水平。该组 9 年共病发生率约为 1.6%。';
+  const descEn = r.high
+    ? 'Predicted risk exceeds the threshold of 0.4782, consistent with the high-risk group (9-year incidence 16.5%). Monitoring of pain and cognition, and referral if needed, is advised.'
+    : 'Predicted risk is below the threshold of 0.4782, consistent with the low-risk group (9-year incidence about 1.6%).';
 
-        function displayRiskResult(score, prob, level, className, color) {
-            const probPercent = (prob * 100).toFixed(1);
-            const progressWidth = Math.min(100, Math.max(5, score));
+  document.getElementById('riskBox').innerHTML = `
+    <div class="risk-title">
+      <i class="fa-solid fa-circle-exclamation" style="color:${col};"></i>
+      <span class="lbl-zh">风险等级：${r.high ? '高风险' : '低风险'}</span>
+      <span class="lbl-en">Risk level: ${r.high ? 'High Risk' : 'Low Risk'}</span>
+    </div>
+    <div class="risk-percentage" style="color:${col};">${pct}</div>
+    <p style="font-size:0.95rem;color:#475569;margin-bottom:4px;">
+      <span class="lbl-zh">4 年内发生疼痛-认知共病的预测概率</span>
+      <span class="lbl-en">Predicted probability of pain-cognition comorbidity within 4 years</span>
+    </p>
+    <div class="progress-container"><div class="progress-bar-custom" style="width:${fill}%;"></div></div>
+    <div class="risk-desc"><span class="lbl-zh">${descZh}</span><span class="lbl-en">${descEn}</span></div>`;
 
-            let advice = '';
-            if (level === 'Low Risk') {
-                advice = 'Maintain healthy lifestyle and annual health check-ups.';
-            } else if (level === 'Medium-Low Risk') {
-                advice = 'Enhanced health monitoring recommended. Consider screening every 6 months.';
-            } else if (level === 'Medium-High Risk') {
-                advice = 'Professional evaluation recommended. Consider intervention measures.';
-            } else {
-                advice = 'Immediate medical consultation advised for comprehensive evaluation.';
-            }
+  const advZh = ADVICE.zh[r.high ? 'high' : 'low'].map(x => `<li>${x}</li>`).join('');
+  const advEn = ADVICE.en[r.high ? 'high' : 'low'].map(x => `<li>${x}</li>`).join('');
+  document.getElementById('adviceBox').innerHTML = `
+    <h5><i class="fa-solid fa-hand-holding-medical" style="color:#0ea5e9;margin-right:6px;"></i>
+      <span class="lbl-zh">公共卫生建议</span><span class="lbl-en">Public Health Recommendations</span></h5>
+    <ul class="advice-list">
+      <span class="lbl-zh">${advZh}</span>
+      <span class="lbl-en">${advEn}</span>
+    </ul>`;
 
-            const html = `
-                <div class="assessment-card ${className} risk-box">
-                    <h3 class="risk-title">
-                        <i class="fas fa-exclamation-circle" style="color: ${color}"></i>
-                        Risk Assessment Result
-                    </h3>
-                    
-                    <div class="row align-items-center">
-                        <div class="col-md-6">
-                            <h4>Risk Level: <span style="color: ${color}; font-weight: 700;">${level}</span></h4>
-                            <div class="risk-percentage" style="color: ${color};">${score.toFixed(1)}</div>
-                            <p><small>Reference Probability: ${probPercent}%</small></p>
-                        </div>
-                        <div class="col-md-6">
-                            <div class="progress-container">
-                                <div class="progress-bar-custom" style="width: ${progressWidth}%;"></div>
-                            </div>
-                            <p class="mt-3"><strong>Recommendation:</strong> ${advice}</p>
-                            <p class="mt-2"><small>Note: Risk score based on standardized model with bidirectional sleep scoring. Higher score indicates higher risk.</small></p>
-                        </div>
-                    </div>
-                </div>
-            `;
+  document.getElementById('modelNote').innerHTML =
+    `<span class="lbl-zh">模型：CHARLS 弹性网络（29 特征，含案例权重训练），内部测试集 AUC ${MODEL.auc_text}；外部队列 Type 3 验证 AUC 0.625-0.683。本工具预测为绝对风险估计，临床使用前建议按目标人群事件率进行截距重校准。仅供研究参考，不构成医疗建议。</span>
+     <span class="lbl-en">Model: CHARLS elastic net (29 features, case-weighted), internal test AUC ${MODEL.auc_text}; external Type 3 validation AUC 0.625-0.683. This tool provides absolute risk estimates; intercept recalibration is recommended before clinical use. For research only; not medical advice.</span>`;
 
-            const resultDiv = document.getElementById('riskResult');
-            resultDiv.innerHTML = html;
-            resultDiv.style.display = 'block';
-        }
+  openModal('resultModal');
+  saveToGitHub(r, v);   // 自动保存到 GitHub
+}
 
-        function displayDetailedAdvice(level) {
-            let adviceList = '';
-            
-            if (level === 'Low Risk') {
-                adviceList = `
-                    <li>Maintain regular sleep schedule (7-8 hours/night)</li>
-                    <li>At least 150 minutes moderate exercise weekly</li>
-                    <li>Balanced diet and weight control</li>
-                    <li>Annual comprehensive physical examination</li>
-                    <li>Stay socially active with hobbies</li>
-                `;
-            } else if (level === 'Medium-Low Risk') {
-                adviceList = `
-                    <li>Cognitive screening every 6 months</li>
-                    <li>Monitor pain levels, keep pain diary</li>
-                    <li>Attend health education lectures</li>
-                    <li>Strengthen chronic disease management</li>
-                    <li>Consider cognitive training programs</li>
-                `;
-            } else if (level === 'Medium-High Risk') {
-                adviceList = `
-                    <li>Quarterly professional medical evaluation</li>
-                    <li>Neurology consultation for cognitive assessment</li>
-                    <li>Pain management specialist consultation</li>
-                    <li>Consider combined pharmacological & non-pharmacological therapy</li>
-                    <li>Establish health records with regular follow-ups</li>
-                `;
-            } else {
-                adviceList = `
-                    <li>Immediate comprehensive medical evaluation</li>
-                    <li>Multidisciplinary team management (Neurology + Pain + Rehabilitation)</li>
-                    <li>Individualized treatment and management plan</li>
-                    <li>Establish family support system</li>
-                    <li>Close monitoring of symptom changes</li>
-                `;
-            }
+/* ============ 模态框 ============ */
+function openModal(id) { document.getElementById(id).classList.add('show'); }
+function closeModal(id) { document.getElementById(id).classList.remove('show'); }
 
-            const html = `
-                <div class="assessment-card">
-                    <h3 class="card-title">
-                        <i class="fas fa-clipboard-list"></i>
-                        Personalized Recommendations
-                    </h3>
-                    <ul class="advice-list">
-                        ${adviceList}
-                    </ul>
-                </div>
-            `;
+/* ============ PDF 导出 (浏览器打印/另存为 PDF) ============ */
+function exportPDF() {
+  closeModal('resultModal');
+  setTimeout(() => { window.print(); }, 300);
+}
 
-            const div = document.getElementById('detailedAdvice');
-            div.innerHTML = html;
-            div.style.display = 'block';
-        }
+/* ============ GitHub 自动存储 ============ */
+function getGhConfig() {
+  return { repo: localStorage.getItem('ghRepo') || '', token: localStorage.getItem('ghToken') || '' };
+}
+function saveGhConfig() {
+  const repo = document.getElementById('ghRepo').value.trim();
+  const token = document.getElementById('ghToken').value.trim();
+  if (!repo || !token) {
+    showGhStatus('err', curLang === 'zh' ? '请填写仓库与令牌' : 'Please fill in repository and token');
+    return;
+  }
+  localStorage.setItem('ghRepo', repo);
+  localStorage.setItem('ghToken', token);
+  showGhStatus('ok', curLang === 'zh' ? '已保存' : 'Saved');
+}
+function openGhModal() {
+  const cfg = getGhConfig();
+  document.getElementById('ghRepo').value = cfg.repo;
+  document.getElementById('ghToken').value = cfg.token;
+  openModal('ghModal');
+}
+function showGhStatus(type, msg) {
+  const el = document.getElementById('ghStatus');
+  el.className = 'gh-status ' + type;
+  el.textContent = msg;
+  el.style.display = 'block';
+}
+async function testGitHub() {
+  const repo = document.getElementById('ghRepo').value.trim();
+  const token = document.getElementById('ghToken').value.trim();
+  if (!repo || !token) { showGhStatus('err', curLang === 'zh' ? '请先填写仓库与令牌' : 'Fill in repo & token first'); return; }
+  try {
+    const res = await fetch(`https://api.github.com/repos/${repo}`, {
+      headers: { Authorization: `Bearer ${token}`, Accept: 'application/vnd.github+json' }
+    });
+    if (res.ok) showGhStatus('ok', curLang === 'zh' ? `连接成功：${repo}` : `Connected: ${repo}`);
+    else showGhStatus('err', `HTTP ${res.status} - ${res.statusText}`);
+  } catch (e) {
+    showGhStatus('err', curLang === 'zh' ? '网络错误' : 'Network error');
+  }
+}
 
-        function displayFeatureContributions(contrib, names, coefs, values, sleep, customSleepDesc) {
-            // Sort by contribution absolute value
-            const sortedFeatures = Object.keys(contrib).sort((a, b) => 
-                Math.abs(contrib[b]) - Math.abs(contrib[a])
-            );
-            
-            let tableRows = '';
-            
-            sortedFeatures.forEach(feature => {
-                const name = names[feature];
-                const value = values[feature];
-                
-                // Generate interpretation
-                let interpretation = '';
-                if (feature === 'education_num') {
-                    interpretation = 'Higher education provides better cognitive reserve, lower risk';
-                } else if (feature === 'depression') {
-                    interpretation = 'Depression significantly increases comorbidity risk';
-                } else if (feature === 'gender_female') {
-                    interpretation = 'Females have relatively lower risk in this cohort';
-                } else if (feature === 'n_chronic') {
-                    interpretation = 'Each additional chronic condition increases risk';
-                } else if (feature === 'is_rural') {
-                    interpretation = 'Rural residents have higher risk';
-                } else if (feature === 'adl_limit') {
-                    interpretation = 'Activity limitation indicates functional decline, increases risk';
-                } else if (feature === 'social') {
-                    interpretation = 'Social participation has protective effects';
-                } else if (feature === 'unmarried') {
-                    interpretation = 'Unmarried status has slightly lower risk in this cohort';
-                } else if (feature === 'sleep_hours') {
-                    interpretation = customSleepDesc(sleep);
-                }
+async function saveToGitHub(r, v) {
+  const el = document.getElementById('saveStatus');
+  const cfg = getGhConfig();
+  if (!cfg.repo || !cfg.token) {
+    el.className = 'save-status warn';
+    el.textContent = curLang === 'zh'
+      ? '提示：未配置 GitHub 自动存储（点右上角齿轮设置）。结果仍可正常查看与导出 PDF。'
+      : 'Note: GitHub auto-storage not configured (use gear icon). Results still viewable & PDF-exportable.';
+    el.style.display = 'block';
+    return;
+  }
+  const ts = new Date().toLocaleString('sv-SE', { timeZone: 'Asia/Shanghai' }).replace('T', ' ');
+  const pct = (r.prob * 100).toFixed(1);
+  const level = curLang === 'zh' ? (r.high ? '高风险' : '低风险') : (r.high ? 'High Risk' : 'Low Risk');
+  const title = `[CogPainRisk] ${ts} | ${level} ${pct}%`;
 
-                tableRows += `
-                    <tr>
-                        <td><strong>${name}</strong></td>
-                        <td>${value}</td>
-                        <td>${interpretation}</td>
-                    </tr>
-                `;
-            });
+  const rows = Object.entries(v).map(([k, val]) => {
+    let disp = val;
+    if (SEL[k]) {
+      const opts = SEL[k].en;
+      const hit = opts.find(o => o[1] === String(val));
+      if (hit) disp = hit[0];
+    }
+    return `| ${LABEL[k] || k} | ${disp} |`;
+  }).join('\n');
 
-            const html = `
-                <div class="assessment-card">
-                    <h3 class="card-title">
-                        <i class="fas fa-chart-bar"></i>
-                        Risk Factor Contribution Analysis
-                    </h3>
-                    <div class="table-responsive">
-                        <table class="feature-table">
-                            <thead>
-                                <tr>
-                                    <th>Risk Factor</th>
-                                    <th>Your Status</th>
-                                    <th>Interpretation</th>
-                                </tr>
-                            </thead>
-                            <tbody>
-                                ${tableRows}
-                            </tbody>
-                        </table>
-                    </div>
-                </div>
-            `;
+  const body = `## Risk Assessment Result / 风险评估结果
+- **Risk level / 风险等级**: ${level}
+- **Probability / 概率**: ${pct}%
+- **Threshold / 阈值**: ${MODEL.threshold.toFixed(4)}
+- **Model AUC**: ${MODEL.auc_text}
 
-            const div = document.getElementById('featureContributions');
-            div.innerHTML = html;
-            div.style.display = 'block';
-        }
+### Inputs / 输入
+| Variable / 变量 | Value / 值 |
+|---|---|
+${rows}
 
-        function displayClinicalAdvice(level) {
-            let content = '';
-            
-            if (level === 'Low Risk' || level === 'Medium-Low Risk') {
-                content = `
-                    <h5 class="mb-3"><strong>Health Maintenance:</strong></h5>
-                    <ul class="advice-list mb-4">
-                        <li>Annual comprehensive physical examination</li>
-                        <li>Regular monitoring of blood pressure, blood sugar, lipids</li>
-                        <li>Routine cognitive function screening</li>
-                        <li>Pain and functional status assessment</li>
-                    </ul>
-                    
-                    <h5 class="mb-3"><strong>Healthy Lifestyle:</strong></h5>
-                    <ul class="advice-list mb-4">
-                        <li>Mediterranean diet pattern</li>
-                        <li>Regular aerobic exercise</li>
-                        <li>Cognitive stimulation activities (reading, puzzles, etc.)</li>
-                        <li>Social and recreational activities</li>
-                    </ul>
-                    
-                    <h5 class="mb-3"><strong>Risk Monitoring:</strong></h5>
-                    <ul class="advice-list">
-                        <li>Self-monitor cognitive and pain changes</li>
-                        <li>Keep health diary</li>
-                        <li>Re-assess using this tool regularly</li>
-                        <li>Watch for new symptoms</li>
-                    </ul>
-                `;
-            } else {
-                content = `
-                    <h5 class="mb-3"><strong>Recommended Departments:</strong></h5>
-                    <ul class="advice-list mb-4">
-                        <li><strong>Neurology:</strong> Cognitive assessment, rule out neurological disorders</li>
-                        <li><strong>Pain Medicine:</strong> Pain cause evaluation and management plan</li>
-                        <li><strong>Geriatrics:</strong> Comprehensive geriatric assessment</li>
-                        <li><strong>Rehabilitation:</strong> Functional rehabilitation and physical therapy</li>
-                    </ul>
-                    
-                    <h5 class="mb-3"><strong>Recommended Examinations:</strong></h5>
-                    <ul class="advice-list mb-4">
-                        <li>Mini-Mental State Examination (MMSE)</li>
-                        <li>Montreal Cognitive Assessment (MoCA)</li>
-                        <li>Pain assessment and functional evaluation</li>
-                        <li>Laboratory tests (rule out other causes)</li>
-                        <li>Imaging studies (if indicated)</li>
-                    </ul>
-                    
-                    <h5 class="mb-3"><strong>Follow-up Plan:</strong></h5>
-                    <ul class="advice-list">
-                        <li>Monthly telephone follow-up</li>
-                        <li>Quarterly outpatient review</li>
-                        <li>Symptom diary documentation</li>
-                        <li>Regular intervention effectiveness assessment</li>
-                    </ul>
-                `;
-            }
+*Generated by CogPain Risk Calculator. For research only; not medical advice.*`;
 
-            const html = `
-                <div class="assessment-card">
-                    <h3 class="card-title">
-                        <i class="fas fa-stethoscope"></i>
-                        Clinical Recommendations
-                    </h3>
-                    ${content}
-                </div>
-            `;
+  try {
+    const res = await fetch(`https://api.github.com/repos/${cfg.repo}/issues`, {
+      method: 'POST',
+      headers: {
+        Authorization: `Bearer ${cfg.token}`,
+        Accept: 'application/vnd.github+json',
+        'Content-Type': 'application/json'
+      },
+      body: JSON.stringify({ title, body })
+    });
+    if (res.ok) {
+      const data = await res.json();
+      el.className = 'save-status ok';
+      el.textContent = curLang === 'zh' ? `已保存到 GitHub：#${data.number}` : `Saved to GitHub: #${data.number}`;
+    } else {
+      el.className = 'save-status err';
+      el.textContent = `GitHub HTTP ${res.status} - ${res.statusText}`;
+    }
+  } catch (e) {
+    el.className = 'save-status err';
+    el.textContent = curLang === 'zh' ? '保存失败：网络错误' : 'Save failed: network error';
+  }
+  el.style.display = 'block';
+}
 
-            const div = document.getElementById('clinicalAdvice');
-            div.innerHTML = html;
-            div.style.display = 'block';
-        }
-    </script>
+/* ============ 初始化 ============ */
+setLang('en');
+</script>
 </body>
 </html>
